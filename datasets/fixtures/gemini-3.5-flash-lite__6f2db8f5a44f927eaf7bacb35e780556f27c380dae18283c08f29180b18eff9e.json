@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"The PR incorrectly replaces a lazy evaluation function with a SimpleLazyObject wrapper decorated directly onto a function, which will fail because SimpleLazyObject expects a callable that returns the wrapped object, not a decorated function itself.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"django/views/generic/base.py\",\n      \"start_line\": 172,\n      \"end_line\": 182,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"CRITICAL\",\n      \"category\": \"RUNTIME\",\n      \"title\": \"Incorrect usage of SimpleLazyObject as a function decorator\",\n      \"description\": \"Decorating `access_value` with `@SimpleLazyObject` treats `SimpleLazyObject` as a function decorator, but it expects a callable wrapper function as an argument, leading to runtime failures when the context value is accessed.\",\n      \"suggested_fix\": \"Use `context_kwargs[key] = SimpleLazyObject(access_value)` instead of decorating the function directly.\",\n      \"confidence\": 1.0\n    }\n  ]\n}",
+  "provider": "gemini",
+  "requested_model": "gemini-3.5-flash-lite",
+  "actual_model": "gemini-3.5-flash-lite",
+  "usage": {
+    "input_tokens": 807,
+    "output_tokens": 257,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "f9Iwa6-zKprdg8UPjunI4Ag",
+  "finish_reason": "stop",
+  "latency_ms": 1940
+}

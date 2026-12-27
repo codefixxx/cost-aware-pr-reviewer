@@ -1,0 +1,16 @@
+{
+  "content": "```json\n{\n  \"summary\": \"Unconditional setting of Content-Length to '0' causes GET/HEAD and other bodyless requests to incorrectly send a Content-Length: 0 header.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"requests/models.py\",\n      \"start_line\": 389,\n      \"end_line\": 395,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"MEDIUM\",\n      \"category\": \"LOGIC\",\n      \"title\": \"Unconditional Content-Length: 0 header for all requests\",\n      \"description\": \"Setting self.headers['Content-Length'] = '0' at the start of prepare_content_length overwrites or adds a Content-Length header even for requests without bodies (like GET and HEAD), which can violate HTTP expectations or cause issues with certain servers.\",\n      \"suggested_fix\": \"Restore conditional logic or only set Content-Length when a body is present or required by the method.\",\n      \"confidence\": 0.95\n    }\n  ]\n}\n```",
+  "provider": "gemini",
+  "requested_model": "gemini-3.5-flash-lite",
+  "actual_model": "gemini-3.5-flash-lite",
+  "usage": {
+    "input_tokens": 728,
+    "output_tokens": 255,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "ydIwa_QG1bKDxQ-aj-XoDg",
+  "finish_reason": "stop",
+  "latency_ms": 3066
+}

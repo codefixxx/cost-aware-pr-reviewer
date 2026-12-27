@@ -1,0 +1,16 @@
+{
+  "content": "```json\n{\n  \"summary\": \"The PR incorrectly moves the expressionScope exit call inside the try/finally block before restoring labels, breaking scope exit order if an exception occurs.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"packages/babel-parser/src/parser/expression.js\",\n      \"start_line\": 2444,\n      \"end_line\": 2449,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"HIGH\",\n      \"category\": \"LOGIC\",\n      \"title\": \"Incorrect scope exit order inside parser block\",\n      \"description\": \"Moving this.expressionScope.exit() above this.state.labels = oldLabels alters the cleanup order and scope tracking relative to label state restoration.\",\n      \"suggested_fix\": \"Move this.expressionScope.exit() back outside after restoring oldLabels.\",\n      \"confidence\": 0.95\n    }\n  ]\n}\n```",
+  "provider": "gemini",
+  "requested_model": "gemini-3.5-flash-lite",
+  "actual_model": "gemini-3.5-flash-lite",
+  "usage": {
+    "input_tokens": 620,
+    "output_tokens": 227,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "WNIwa4WYPJj9jNAPyNLzsQ0",
+  "finish_reason": "stop",
+  "latency_ms": 2912
+}

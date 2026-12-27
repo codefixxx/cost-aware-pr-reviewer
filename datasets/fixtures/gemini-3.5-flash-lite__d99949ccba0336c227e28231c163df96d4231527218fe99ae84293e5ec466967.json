@@ -1,0 +1,16 @@
+{
+  "content": "```json\n{\n  \"summary\": \"The PR modifies LogNorm minimum value handling for images, changing the check from `s_vmin <= 0` to `s_vmin < 0` and using `max(s_vmin, np.finfo(scaled_dtype).eps)`, which allows `s_vmin == 0` to pass through and will cause `LogNorm` to fail or produce invalid values.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"lib/matplotlib/image.py\",\n      \"start_line\": 535,\n      \"end_line\": 537,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"HIGH\",\n      \"category\": \"RUNTIME\",\n      \"title\": \"LogNorm receives zero minimum value\",\n      \"description\": \"LogNorm cannot handle zero or negative values. Changing the condition from `s_vmin <= 0` to `s_vmin < 0` allows `0` to be passed as `s_vmin`, which will cause domain errors or invalid outputs in logarithmic scaling.\",\n      \"suggested_fix\": \"Change the condition back to `if s_vmin <= 0:` or use `if s_vmin <= 0: s_vmin = np.finfo(scaled_dtype).eps`.\",\n      \"confidence\": 0.95\n    }\n  ]\n}\n```",
+  "provider": "gemini",
+  "requested_model": "gemini-3.5-flash-lite",
+  "actual_model": "gemini-3.5-flash-lite",
+  "usage": {
+    "input_tokens": 760,
+    "output_tokens": 319,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "jtIwa7rjHOi94t4Pnbjq4A8",
+  "finish_reason": "stop",
+  "latency_ms": 2833
+}

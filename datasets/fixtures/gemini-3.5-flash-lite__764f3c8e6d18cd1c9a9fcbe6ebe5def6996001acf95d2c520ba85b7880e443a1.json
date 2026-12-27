@@ -1,0 +1,16 @@
+{
+  "content": "```json\n{\n  \"summary\": \"Review of the changes in combine_by_coords shows that the check for monotonic coordinates was broadened from `concat_dims` to all dimensions present in the concatenated dataset. However, checking dimensions that are not present in `concatenated.indexes` (or where `indexes` is None) will raise a `KeyError` or `AttributeError` at runtime.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"xarray/core/combine.py\",\n      \"start_line\": 504,\n      \"end_line\": 509,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"HIGH\",\n      \"category\": \"RUNTIME\",\n      \"title\": \"Potential AttributeError when checking monotonicity on non-index dimensions\",\n      \"description\": \"The code checks `concatenated.indexes.get(dim)` which returns `None` if `dim` is not an index coordinate, and then attempts to access `.is_monotonic_increasing` on that `None` object, raising an `AttributeError`.\",\n      \"suggested_fix\": \"Ensure that `indexes` is not None before checking monotonicity: `if indexes is not None and not (indexes.is_monotonic_increasing or indexes.is_monotonic_decreasing):`\",\n      \"confidence\": 0.95\n    }\n  ]\n}\n```",
+  "provider": "gemini",
+  "requested_model": "gemini-3.5-flash-lite",
+  "actual_model": "gemini-3.5-flash-lite",
+  "usage": {
+    "input_tokens": 805,
+    "output_tokens": 315,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "5tIwa-inPLqh4t4P8sDTuAY",
+  "finish_reason": "stop",
+  "latency_ms": 2593
+}

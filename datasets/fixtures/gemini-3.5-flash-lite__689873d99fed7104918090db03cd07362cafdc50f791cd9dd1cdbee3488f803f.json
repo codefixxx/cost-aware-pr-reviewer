@@ -1,0 +1,16 @@
+{
+  "content": "```json\n{\n  \"summary\": \"The PR removes the normalization of the 'content-encoding' header to lowercase, which will cause cases like 'GZIP' or 'X-GZIP' to fail the switch-case check.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"lib/adapters/http.js\",\n      \"start_line\": 474,\n      \"end_line\": 474,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"MEDIUM\",\n      \"category\": \"LOGIC\",\n      \"title\": \"Missing lowercase normalization for content-encoding header\",\n      \"description\": \"Removing `.toLowerCase()` makes the `switch` statement case-sensitive, meaning compressed responses with uppercase or mixed-case encoding headers will not be handled correctly.\",\n      \"suggested_fix\": \"Restore the lowercase normalization: `switch ((res.headers['content-encoding'] || '').toLowerCase()) {`\",\n      \"confidence\": 0.99\n    }\n  ]\n}\n```",
+  "provider": "gemini",
+  "requested_model": "gemini-3.5-flash-lite",
+  "actual_model": "gemini-3.5-flash-lite",
+  "usage": {
+    "input_tokens": 628,
+    "output_tokens": 241,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "T9Iwa8LQOLHG694Pq9akqQc",
+  "finish_reason": "stop",
+  "latency_ms": 4005
+}

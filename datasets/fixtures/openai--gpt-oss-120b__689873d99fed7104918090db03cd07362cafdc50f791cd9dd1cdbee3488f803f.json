@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"The change removes case‑insensitive handling of the `Content-Encoding` header, causing gzip responses to be missed when the header value is not lower‑case.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"lib/adapters/http.js\",\n      \"start_line\": 471,\n      \"end_line\": 473,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"MEDIUM\",\n      \"category\": \"LOGIC\",\n      \"title\": \"Content‑Encoding case handling removed\",\n      \"description\": \"The switch statement now uses `res.headers['content-encoding']` directly instead of normalising it with `toLowerCase()`. Header values like `GZIP` will no longer match the `'gzip'` case, preventing proper decompression and potentially returning corrupted data.\",\n      \"suggested_fix\": \"Restore the original lower‑casing logic, e.g. `switch ((res.headers['content-encoding'] || '').toLowerCase()) {`.\",\n      \"confidence\": 0.97\n    }\n  ]\n}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-120b",
+  "actual_model": "openai/gpt-oss-120b",
+  "usage": {
+    "input_tokens": 634,
+    "output_tokens": 565,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-4027ec58-bcc4-418c-9e7d-b173e22c021f",
+  "finish_reason": "stop",
+  "latency_ms": 1617
+}

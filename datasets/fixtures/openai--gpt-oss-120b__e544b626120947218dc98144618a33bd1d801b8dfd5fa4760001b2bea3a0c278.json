@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"Removal of the fallback that sets `options.maxBodyLength` to `Infinity` breaks the default unlimited body length behavior.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"lib/adapters/http.js\",\n      \"start_line\": 281,\n      \"end_line\": 283,\n      \"line_side\": \"LEFT\",\n      \"severity\": \"HIGH\",\n      \"category\": \"LOGIC\",\n      \"title\": \"Missing default for unlimited maxBodyLength\",\n      \"description\": \"When `config.maxBodyLength` is -1 (the default meaning unlimited), the removed else block no longer sets `options.maxBodyLength`. This leaves the option undefined, causing the underlying `follow-redirects` library to enforce its own limit and potentially abort large requests.\",\n      \"suggested_fix\": \"Re‑add the else clause to set `options.maxBodyLength = Infinity` when `config.maxBodyLength <= -1` (or explicitly set it to `Infinity` as the default).\",\n      \"confidence\": 0.97\n    }\n  ]\n}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-120b",
+  "actual_model": "openai/gpt-oss-120b",
+  "usage": {
+    "input_tokens": 642,
+    "output_tokens": 539,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-3b9a2198-0105-41e8-b3c3-a6279412722d",
+  "finish_reason": "stop",
+  "latency_ms": 1806
+}

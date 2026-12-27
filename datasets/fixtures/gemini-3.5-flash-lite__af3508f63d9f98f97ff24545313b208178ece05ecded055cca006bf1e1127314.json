@@ -1,0 +1,16 @@
+{
+  "content": "```json\n{\n  \"summary\": \"The PR replaces an explicit check for pandas structures with a duck-typing `getattr(data, \\\"values\\\", data)` approach to unwrap nested self-described arrays.\",\n  \"review_status\": \"NO_ISSUES\",\n  \"findings\": []\n}\n```",
+  "provider": "gemini",
+  "requested_model": "gemini-3.5-flash-lite",
+  "actual_model": "gemini-3.5-flash-lite",
+  "usage": {
+    "input_tokens": 671,
+    "output_tokens": 67,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "4NIwa9CVL6in694PoeDf-QQ",
+  "finish_reason": "stop",
+  "latency_ms": 1162
+}

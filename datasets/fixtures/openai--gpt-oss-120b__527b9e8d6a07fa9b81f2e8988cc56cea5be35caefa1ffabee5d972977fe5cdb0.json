@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"Digest authentication qop formatting broken due to missing quotes around auth value.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"requests/auth.py\",\n      \"start_line\": 144,\n      \"end_line\": 144,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"MEDIUM\",\n      \"category\": \"LOGIC\",\n      \"title\": \"Incorrect Digest qop formatting\",\n      \"description\": \"The qop parameter in the Digest Authorization header is emitted without surrounding quotes (qop=auth) whereas the HTTP Digest specification requires it to be quoted (qop=\\\"auth\\\"). This can cause authentication failures with servers that strictly follow the spec.\",\n      \"suggested_fix\": \"Restore the original formatting: base += ', qop=\\\"auth\\\", nc=%s, cnonce=\\\"%s\\\"' % (ncvalue, cnonce)\",\n      \"confidence\": 0.95\n    }\n  ]\n}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-120b",
+  "actual_model": "openai/gpt-oss-120b",
+  "usage": {
+    "input_tokens": 730,
+    "output_tokens": 517,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-a5f2a77e-756a-4736-b55a-d8534f39ba1e",
+  "finish_reason": "stop",
+  "latency_ms": 1492
+}

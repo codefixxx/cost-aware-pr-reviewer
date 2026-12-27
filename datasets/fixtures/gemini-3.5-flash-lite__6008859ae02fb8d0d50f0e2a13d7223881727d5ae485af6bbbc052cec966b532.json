@@ -1,0 +1,16 @@
+{
+  "content": "```json\n{\n  \"summary\": \"The PR changes the initialization argument for `ToolLineHandles` from axis bounds (`positions`) to `self.extents`, which may cause a type or dimension mismatch if `ToolLineHandles` expects a 2-element sequence representing coordinate bounds.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"lib/matplotlib/widgets.py\",\n      \"start_line\": 2159,\n      \"end_line\": 2159,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"HIGH\",\n      \"category\": \"RUNTIME\",\n      \"title\": \"Incorrect parameter passed to ToolLineHandles\",\n      description\": \"Passing `self.extents` instead of axis bounds (`positions`) to `ToolLineHandles` can result in a runtime error if `self.extents` does not match the expected format or length required for line handle positions.\",\n      \"suggested_fix\": \"Restore the logic that computes `positions` from `self.ax.get_xbound()` or `self.ax.get_ybound()` depending on `self.direction` before instantiating `ToolLineHandles`.\",\n      \"confidence\": 0.9\n    }\n  ]\n}\n```",
+  "provider": "gemini",
+  "requested_model": "gemini-3.5-flash-lite",
+  "actual_model": "gemini-3.5-flash-lite",
+  "usage": {
+    "input_tokens": 713,
+    "output_tokens": 289,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "ltIwa97-CJ2r694P3tj3uAI",
+  "finish_reason": "stop",
+  "latency_ms": 1995
+}

@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"Removed validation that blueprint name must be non‑empty, potentially causing runtime errors later.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"src/flask/blueprints.py\",\n      \"start_line\": 191,\n      \"end_line\": 193,\n      \"line_side\": \"LEFT\",\n      \"severity\": \"HIGH\",\n      \"category\": \"LOGIC\",\n      \"title\": \"Missing validation for empty blueprint name\",\n      \"description\": \"The original code raised a ValueError when `name` was falsy. Removing this check allows creation of a Blueprint with an empty name, which later code assumes is non‑empty and may raise obscure errors or misbehave during registration.\",\n      \"suggested_fix\": \"Re‑add the empty‑name check (e.g., `if not name: raise ValueError(\\\"'name' may not be empty.\\\")`) or explicitly handle empty names elsewhere.\",\n      \"confidence\": 0.95\n    }\n  ]\n}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-120b",
+  "actual_model": "openai/gpt-oss-120b",
+  "usage": {
+    "input_tokens": 616,
+    "output_tokens": 554,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-5d296f60-1bed-4239-996b-b4d0b3016045",
+  "finish_reason": "stop",
+  "latency_ms": 1528
+}

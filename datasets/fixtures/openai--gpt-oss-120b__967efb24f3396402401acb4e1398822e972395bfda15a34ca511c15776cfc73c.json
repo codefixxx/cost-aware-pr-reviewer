@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"Removal of combined query handling breaks query cloning and emptying logic.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"django/db/models/sql/query.py\",\n      \"start_line\": 305,\n      \"end_line\": 307,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"HIGH\",\n      \"category\": \"LOGIC\",\n      \"title\": \"Lost combined query cloning\",\n      \"description\": \"The patch deletes the line that clones `self.combined_queries` into the new query object. As a result, cloned queries will no longer contain any combined sub‑queries, leading to incorrect SQL generation for queries that rely on `combined_queries`.\",\n      \"suggested_fix\": \"Restore the cloning of combined queries, e.g., `obj.combined_queries = tuple(q.clone() for q in self.combined_queries)` after the annotation handling.\",\n      \"confidence\": 0.97\n    },\n    {\n      \"file_path\": \"django/db/models/sql/query.py\",\n      \"start_line\": 1777,\n      \"end_line\": 1780,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"MEDIUM\",\n      \"category\": \"LOGIC\",\n      \"title\": \"Combined queries not cleared on set_empty\",\n      \"description\": \"The removal of the loop that calls `set_empty()` on each combined query means that when a query is marked empty, its combined sub‑queries remain in their previous state, potentially causing stale conditions to be applied later.\",\n      \"suggested_fix\": \"Re‑introduce the loop to propagate `set_empty()` to each combined query, or explicitly clear `self.combined_queries` if appropriate.\",\n      \"confidence\": 0.92\n    }\n  ]\n}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-120b",
+  "actual_model": "openai/gpt-oss-120b",
+  "usage": {
+    "input_tokens": 733,
+    "output_tokens": 585,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-ef083212-19fa-42ac-a8f6-e683fdf8bd38",
+  "finish_reason": "stop",
+  "latency_ms": 1708
+}

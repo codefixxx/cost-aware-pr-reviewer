@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"The PR removes legacy session encoding methods and version checks for Django 4.0, but leaves the `_legacy_decode` method referencing `_hash` (which is still present) while removing `_legacy_encode`. No functional or runtime breaking bugs are introduced by these removals.\",\n  \"review_status\": \"NO_ISSUES\",\n  \"findings\": []\n}",
+  "provider": "gemini",
+  "requested_model": "gemini-3.5-flash-lite",
+  "actual_model": "gemini-3.5-flash-lite",
+  "usage": {
+    "input_tokens": 855,
+    "output_tokens": 86,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "eNIwa7bnNYy5694PwauwgAo",
+  "finish_reason": "stop",
+  "latency_ms": 1901
+}

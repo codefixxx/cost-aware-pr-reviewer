@@ -1,0 +1,455 @@
+{
+  "dataset_version": "swebench-verified-v2",
+  "cases": [
+    {
+      "case_id": "swe2-001",
+      "diff_file": "raw/swe2-001.diff",
+      "contains_bug": true,
+      "language": "Java",
+      "source_repo": "apache/lucene",
+      "expected_bugs": [
+        {
+          "bug_id": "swe2-001-b1",
+          "category": "LOGIC",
+          "severity": "HIGH",
+          "file_path": "lucene/queries/src/java/org/apache/lucene/queries/intervals/IntervalBuilder.java",
+          "start_line": 242,
+          "end_line": 284,
+          "description": "IntervalBuilder.NO_INTERVALS returns wrong docId when unpositioned"
+        }
+      ]
+    },
+    {
+      "case_id": "swe2-002",
+      "diff_file": "raw/swe2-002.diff",
+      "contains_bug": true,
+      "language": "Java",
+      "source_repo": "apache/lucene",
+      "expected_bugs": [
+        {
+          "bug_id": "swe2-002-b1",
+          "category": "LOGIC",
+          "severity": "HIGH",
+          "file_path": "lucene/analysis/opennlp/src/java/org/apache/lucene/analysis/opennlp/OpenNLPSentenceBreakIterator.java",
+          "start_line": 148,
+          "end_line": 154,
+          "description": "ArrayIndexOutOfBoundsException in OpenNLPSentenceBreakIterator "
+        }
+      ]
+    },
+    {
+      "case_id": "swe2-003",
+      "diff_file": "raw/swe2-003.diff",
+      "contains_bug": true,
+      "language": "JavaScript",
+      "source_repo": "axios/axios",
+      "expected_bugs": [
+        {
+          "bug_id": "swe2-003-b1",
+          "category": "LOGIC",
+          "severity": "HIGH",
+          "file_path": "lib/adapters/http.js",
+          "start_line": 279,
+          "end_line": 284,
+          "description": "Unexpected default `maxBodyLength` enforcement by `follow-redirects`"
+        }
+      ]
+    },
+    {
+      "case_id": "swe2-004",
+      "diff_file": "raw/swe2-004.diff",
+      "contains_bug": true,
+      "language": "JavaScript",
+      "source_repo": "axios/axios",
+      "expected_bugs": [
+        {
+          "bug_id": "swe2-004-b1",
+          "category": "LOGIC",
+          "severity": "HIGH",
+          "file_path": "lib/adapters/http.js",
+          "start_line": 420,
+          "end_line": 428,
+          "description": "The timeoutErrorMessage property in config not work with Node.js"
+        }
+      ]
+    },
+    {
+      "case_id": "swe2-005",
+      "diff_file": "raw/swe2-005.diff",
+      "contains_bug": true,
+      "language": "JavaScript",
+      "source_repo": "axios/axios",
+      "expected_bugs": [
+        {
+          "bug_id": "swe2-005-b1",
+          "category": "LOGIC",
+          "severity": "HIGH",
+          "file_path": "lib/adapters/http.js",
+          "start_line": 471,
+          "end_line": 477,
+          "description": "Header content-encoding isn't automatically convert to lower case."
+        }
+      ]
+    },
+    {
+      "case_id": "swe2-006",
+      "diff_file": "raw/swe2-006.diff",
+      "contains_bug": true,
+      "language": "JavaScript",
+      "source_repo": "babel/babel",
+      "expected_bugs": [
+        {
+          "bug_id": "swe2-006-b1",
+          "category": "LOGIC",
+          "severity": "HIGH",
+          "file_path": "packages/babel-parser/src/parser/expression.js",
+          "start_line": 2444,
+          "end_line": 2452,
+          "description": "[Bug]: incorrectly rejects `await` when following a function with an arrow in default parameters"
+        }
+      ]
+    },
+    {
+      "case_id": "swe2-007",
+      "diff_file": "raw/swe2-007.diff",
+      "contains_bug": true,
+      "language": "TypeScript",
+      "source_repo": "babel/babel",
+      "expected_bugs": [
+        {
+          "bug_id": "swe2-007-b1",
+          "category": "LOGIC",
+          "severity": "HIGH",
+          "file_path": "packages/babel-generator/src/node/parentheses.ts",
+          "start_line": 5,
+          "end_line": 419,
+          "description": "[Bug]: Function Statements Require a Function Name"
+        }
+      ]
+    },
+    {
+      "case_id": "swe2-008",
+      "diff_file": "raw/swe2-008.diff",
+      "contains_bug": true,
+      "language": "TypeScript",
+      "source_repo": "babel/babel",
+      "expected_bugs": [
+        {
+          "bug_id": "swe2-008-b1",
+          "category": "LOGIC",
+          "severity": "HIGH",
+          "file_path": "packages/babel-generator/src/source-map.ts",
+          "start_line": 58,
+          "end_line": 64,
+          "description": "[Bug]: generating source maps fails due to `sourcesContent` being undefined"
+        }
+      ]
+    },
+    {
+      "case_id": "swe2-009",
+      "diff_file": "raw/swe2-009.diff",
+      "contains_bug": true,
+      "language": "Python",
+      "source_repo": "django/django",
+      "expected_bugs": [
+        {
+          "bug_id": "swe2-009-b1",
+          "category": "LOGIC",
+          "severity": "HIGH",
+          "file_path": "django/db/models/sql/query.py",
+          "start_line": 305,
+          "end_line": 1782,
+          "description": "QuerySet.none() on combined queries returns all results."
+        }
+      ]
+    },
+    {
+      "case_id": "swe2-010",
+      "diff_file": "raw/swe2-010.diff",
+      "contains_bug": true,
+      "language": "Python",
+      "source_repo": "django/django",
+      "expected_bugs": [
+        {
+          "bug_id": "swe2-010-b1",
+          "category": "LOGIC",
+          "severity": "HIGH",
+          "file_path": "django/contrib/sessions/backends/base.py",
+          "start_line": 108,
+          "end_line": 126,
+          "description": "Session data cannot be decoded during the transition to Django 3.1."
+        }
+      ]
+    },
+    {
+      "case_id": "swe2-011",
+      "diff_file": "raw/swe2-011.diff",
+      "contains_bug": true,
+      "language": "Python",
+      "source_repo": "django/django",
+      "expected_bugs": [
+        {
+          "bug_id": "swe2-011-b1",
+          "category": "LOGIC",
+          "severity": "HIGH",
+          "file_path": "django/views/generic/base.py",
+          "start_line": 11,
+          "end_line": 184,
+          "description": "TemplateView.get_context_data()'s kwargs returns SimpleLazyObjects that causes a crash when filtering."
+        }
+      ]
+    },
+    {
+      "case_id": "swe2-012",
+      "diff_file": "raw/swe2-012.diff",
+      "contains_bug": true,
+      "language": "Python",
+      "source_repo": "matplotlib/matplotlib",
+      "expected_bugs": [
+        {
+          "bug_id": "swe2-012-b1",
+          "category": "LOGIC",
+          "severity": "HIGH",
+          "file_path": "lib/matplotlib/axes/_axes.py",
+          "start_line": 6686,
+          "end_line": 6692,
+          "description": "hist() no longer respects range=... when density=True"
+        }
+      ]
+    },
+    {
+      "case_id": "swe2-013",
+      "diff_file": "raw/swe2-013.diff",
+      "contains_bug": true,
+      "language": "Python",
+      "source_repo": "matplotlib/matplotlib",
+      "expected_bugs": [
+        {
+          "bug_id": "swe2-013-b1",
+          "category": "LOGIC",
+          "severity": "HIGH",
+          "file_path": "lib/matplotlib/image.py",
+          "start_line": 532,
+          "end_line": 540,
+          "description": "test_huge_range_log is failing..."
+        }
+      ]
+    },
+    {
+      "case_id": "swe2-014",
+      "diff_file": "raw/swe2-014.diff",
+      "contains_bug": true,
+      "language": "Python",
+      "source_repo": "matplotlib/matplotlib",
+      "expected_bugs": [
+        {
+          "bug_id": "swe2-014-b1",
+          "category": "LOGIC",
+          "severity": "HIGH",
+          "file_path": "lib/matplotlib/widgets.py",
+          "start_line": 2156,
+          "end_line": 2162,
+          "description": "interactive SpanSelector incorrectly forces axes limits to include 0"
+        }
+      ]
+    },
+    {
+      "case_id": "swe2-015",
+      "diff_file": "raw/swe2-015.diff",
+      "contains_bug": true,
+      "language": "Python",
+      "source_repo": "pallets/flask",
+      "expected_bugs": [
+        {
+          "bug_id": "swe2-015-b1",
+          "category": "LOGIC",
+          "severity": "HIGH",
+          "file_path": "src/flask/blueprints.py",
+          "start_line": 190,
+          "end_line": 195,
+          "description": "Require a non-empty name for Blueprints"
+        }
+      ]
+    },
+    {
+      "case_id": "swe2-016",
+      "diff_file": "raw/swe2-016.diff",
+      "contains_bug": true,
+      "language": "Python",
+      "source_repo": "psf/requests",
+      "expected_bugs": [
+        {
+          "bug_id": "swe2-016-b1",
+          "category": "LOGIC",
+          "severity": "HIGH",
+          "file_path": "requests/models.py",
+          "start_line": 386,
+          "end_line": 398,
+          "description": "requests.get is ALWAYS sending content length"
+        }
+      ]
+    },
+    {
+      "case_id": "swe2-017",
+      "diff_file": "raw/swe2-017.diff",
+      "contains_bug": true,
+      "language": "Python",
+      "source_repo": "psf/requests",
+      "expected_bugs": [
+        {
+          "bug_id": "swe2-017-b1",
+          "category": "LOGIC",
+          "severity": "HIGH",
+          "file_path": "requests/sessions.py",
+          "start_line": 12,
+          "end_line": 314,
+          "description": "Unicode method names cause UnicodeDecodeError for some requests in Python 2.7.2"
+        }
+      ]
+    },
+    {
+      "case_id": "swe2-018",
+      "diff_file": "raw/swe2-018.diff",
+      "contains_bug": true,
+      "language": "Python",
+      "source_repo": "psf/requests",
+      "expected_bugs": [
+        {
+          "bug_id": "swe2-018-b1",
+          "category": "LOGIC",
+          "severity": "HIGH",
+          "file_path": "requests/auth.py",
+          "start_line": 105,
+          "end_line": 150,
+          "description": "quote qop options in Digest Auth"
+        }
+      ]
+    },
+    {
+      "case_id": "swe2-019",
+      "diff_file": "raw/swe2-019.diff",
+      "contains_bug": true,
+      "language": "Python",
+      "source_repo": "pydata/xarray",
+      "expected_bugs": [
+        {
+          "bug_id": "swe2-019-b1",
+          "category": "LOGIC",
+          "severity": "HIGH",
+          "file_path": "xarray/core/variable.py",
+          "start_line": 218,
+          "end_line": 224,
+          "description": "Variable.__setitem__ coercing types on objects with a values property"
+        }
+      ]
+    },
+    {
+      "case_id": "swe2-020",
+      "diff_file": "raw/swe2-020.diff",
+      "contains_bug": true,
+      "language": "Python",
+      "source_repo": "pydata/xarray",
+      "expected_bugs": [
+        {
+          "bug_id": "swe2-020-b1",
+          "category": "LOGIC",
+          "severity": "HIGH",
+          "file_path": "xarray/core/combine.py",
+          "start_line": 501,
+          "end_line": 514,
+          "description": "xr.combine_by_coords raises ValueError if identical coordinates are non-monotonic"
+        }
+      ]
+    },
+    {
+      "case_id": "swe2-021",
+      "diff_file": "raw/swe2-021.diff",
+      "contains_bug": true,
+      "language": "Python",
+      "source_repo": "pydata/xarray",
+      "expected_bugs": [
+        {
+          "bug_id": "swe2-021-b1",
+          "category": "LOGIC",
+          "severity": "HIGH",
+          "file_path": "xarray/core/dataset.py",
+          "start_line": 3604,
+          "end_line": 3609,
+          "description": "Merging dataArray into dataset using dataset method fails"
+        }
+      ]
+    },
+    {
+      "case_id": "swe2-022",
+      "diff_file": "raw/swe2-022.diff",
+      "contains_bug": true,
+      "language": "Python",
+      "source_repo": "pylint-dev/pylint",
+      "expected_bugs": [
+        {
+          "bug_id": "swe2-022-b1",
+          "category": "LOGIC",
+          "severity": "HIGH",
+          "file_path": "pylint/checkers/similar.py",
+          "start_line": 390,
+          "end_line": 395,
+          "description": "Setting `min-similarity-lines` to `0` should stop pylint from checking duplicate code"
+        }
+      ]
+    },
+    {
+      "case_id": "swe2-023",
+      "diff_file": "raw/swe2-023.diff",
+      "contains_bug": true,
+      "language": "Python",
+      "source_repo": "pylint-dev/pylint",
+      "expected_bugs": [
+        {
+          "bug_id": "swe2-023-b1",
+          "category": "LOGIC",
+          "severity": "HIGH",
+          "file_path": "pylint/lint/run.py",
+          "start_line": 58,
+          "end_line": 63,
+          "description": "Running pylint in Kubernetes Pod with --jobs=0 fails"
+        }
+      ]
+    },
+    {
+      "case_id": "swe2-024",
+      "diff_file": "raw/swe2-024.diff",
+      "contains_bug": true,
+      "language": "Python",
+      "source_repo": "pylint-dev/pylint",
+      "expected_bugs": [
+        {
+          "bug_id": "swe2-024-b1",
+          "category": "LOGIC",
+          "severity": "HIGH",
+          "file_path": "pylint/lint/expand_modules.py",
+          "start_line": 52,
+          "end_line": 57,
+          "description": "`--recursive=y` ignores `ignore-paths`"
+        }
+      ]
+    },
+    {
+      "case_id": "swe2-025",
+      "diff_file": "raw/swe2-025.diff",
+      "contains_bug": true,
+      "language": "Python",
+      "source_repo": "pytest-dev/pytest",
+      "expected_bugs": [
+        {
+          "bug_id": "swe2-025-b1",
+          "category": "LOGIC",
+          "severity": "HIGH",
+          "file_path": "src/_pytest/logging.py",
+          "start_line": 40,
+          "end_line": 446,
+          "description": "caplog.get_records and caplog.clear conflict"
+        }
+      ]
+    }
+  ]
+}

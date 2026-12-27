@@ -1,0 +1,16 @@
+{
+  "content": "```json\n{\n  \"summary\": \"Replaced optional chaining on `sourcesContent` with direct indexing, risking a TypeError if `sourcesContent` is undefined.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"packages/babel-generator/src/source-map.ts\",\n      \"start_line\": 61,\n      \"end_line\": 61,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"HIGH\",\n      \"category\": \"RUNTIME\",\n      \"title\": \"Unsafe property access on potentially undefined sourcesContent\",\n      \"description\": \"Removing the optional chaining operator (`?.`) on `this._inputMap.sourcesContent` causes a runtime exception if `sourcesContent` is null or undefined.\",\n      \"suggested_fix\": \"Restore the optional chaining: `this._inputMap.sourcesContent?.[i]`\",\n      \"confidence\": 0.95\n    }\n  ]\n}\n```",
+  "provider": "gemini",
+  "requested_model": "gemini-3.5-flash-lite",
+  "actual_model": "gemini-3.5-flash-lite",
+  "usage": {
+    "input_tokens": 605,
+    "output_tokens": 225,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "aNIwa9z2C-C4694PzavsmQU",
+  "finish_reason": "stop",
+  "latency_ms": 2722
+}

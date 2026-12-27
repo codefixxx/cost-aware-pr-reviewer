@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"The IntervalIterator now returns NO_MORE_DOCS for docID before any iteration, violating the iterator contract.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"lucene/queries/src/java/org/apache/lucene/queries/intervals/IntervalBuilder.java\",\n      \"start_line\": 242,\n      \"end_line\": 277,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"HIGH\",\n      \"category\": \"LOGIC\",\n      \"title\": \"Incorrect docID handling in IntervalIterator\",\n      \"description\": \"docID() now always returns NO_MORE_DOCS, whereas the iterator contract expects -1 before the first call to nextDoc/advance and NO_MORE_DOCS only after iteration is exhausted. This can cause callers to think iteration is finished immediately, leading to missed intervals or errors.\",\n      \"suggested_fix\": \"Reintroduce a state variable (e.g., int currentDoc = -1) and update it in nextDoc() and advance() to NO_MORE_DOCS when exhausted; have docID() return the currentDoc value.\",\n      \"confidence\": 0.95\n    }\n  ]\n}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-120b",
+  "actual_model": "openai/gpt-oss-120b",
+  "usage": {
+    "input_tokens": 747,
+    "output_tokens": 596,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-eb0a716a-a843-496b-8891-346128d23078",
+  "finish_reason": "stop",
+  "latency_ms": 2058
+}
