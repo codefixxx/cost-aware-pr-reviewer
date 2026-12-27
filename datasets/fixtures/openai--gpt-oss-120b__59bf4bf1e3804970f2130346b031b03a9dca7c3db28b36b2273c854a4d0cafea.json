@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"Removal of fallback that forces at least one CPU may cause downstream logic to receive 0 CPUs, potentially leading to errors.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"pylint/lint/run.py\",\n      \"start_line\": 62,\n      \"end_line\": 66,\n      \"line_side\": \"LEFT\",\n      \"severity\": \"MEDIUM\",\n      \"category\": \"LOGIC\",\n      \"title\": \"Missing fallback for zero CPU count\",\n      \"description\": \"The deleted block forced `avail_cpu` to 1 when the calculated value was 0. Without this, `_query_cpu` can return 0, and callers that assume at least one CPU may encounter division‑by‑zero or zero‑worker scenarios.\",\n      \"suggested_fix\": \"Re‑introduce a safeguard, e.g., `if avail_cpu == 0: avail_cpu = 1` or ensure callers handle a zero value appropriately.\",\n      \"confidence\": 0.92\n    }\n  ]\n}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-120b",
+  "actual_model": "openai/gpt-oss-120b",
+  "usage": {
+    "input_tokens": 681,
+    "output_tokens": 749,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-7ff135d8-055a-4f88-a6bf-be3aaa26f79b",
+  "finish_reason": "stop",
+  "latency_ms": 2139
+}

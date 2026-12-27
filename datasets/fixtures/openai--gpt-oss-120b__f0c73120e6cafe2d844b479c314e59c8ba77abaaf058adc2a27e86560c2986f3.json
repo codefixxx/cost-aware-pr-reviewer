@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"Removal of DataArray conversion breaks merge handling for DataArray inputs.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"xarray/core/dataset.py\",\n      \"start_line\": 3606,\n      \"end_line\": 3606,\n      \"line_side\": \"LEFT\",\n      \"severity\": \"HIGH\",\n      \"category\": \"LOGIC\",\n      \"title\": \"Missing DataArray to Dataset conversion in merge\",\n      \"description\": \"The removed line prevented automatic conversion of a DataArray to a Dataset before merging. Calls to `Dataset.merge` with a DataArray will now raise attribute errors when dataset-specific methods are accessed, breaking expected functionality.\",\n      \"suggested_fix\": \"Re‑introduce the conversion, e.g., `other = other.to_dataset() if isinstance(other, xr.DataArray) else other` or add explicit handling for DataArray inputs.\",\n      \"confidence\": 0.95\n    }\n  ]\n}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-120b",
+  "actual_model": "openai/gpt-oss-120b",
+  "usage": {
+    "input_tokens": 619,
+    "output_tokens": 685,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-cc8daf95-a7c5-4860-9dd0-d5ef02135e90",
+  "finish_reason": "stop",
+  "latency_ms": 2009
+}

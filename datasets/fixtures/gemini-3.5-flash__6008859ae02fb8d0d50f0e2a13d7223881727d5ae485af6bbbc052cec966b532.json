@@ -1,0 +1,16 @@
+{
+  "content": "```json\n{\n  \"summary\": \"The PR correctly updates `SpanSelector._setup_edge_handle` to position edge handles using `self.extents` instead of axes bounds. No defects were identified.\",\n  \"review_status\": \"NO_ISSUES\",\n  \"findings\": []\n}\n```",
+  "provider": "gemini",
+  "requested_model": "gemini-3.5-flash",
+  "actual_model": "gemini-3.5-flash",
+  "usage": {
+    "input_tokens": 713,
+    "output_tokens": 68,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "mNIwa-WoG4ul694Pn9GR2Ag",
+  "finish_reason": "stop",
+  "latency_ms": 36089
+}

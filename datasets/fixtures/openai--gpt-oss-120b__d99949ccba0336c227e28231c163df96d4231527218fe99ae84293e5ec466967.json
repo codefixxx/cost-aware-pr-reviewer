@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"Regression in LogNorm handling may pass zero vmin causing runtime errors.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"lib/matplotlib/image.py\",\n      \"start_line\": 534,\n      \"end_line\": 540,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"HIGH\",\n      \"category\": \"RUNTIME\",\n      \"title\": \"LogNorm vmin zero not corrected\",\n      \"description\": \"The modified code only adjusts s_vmin when it is negative, leaving a zero value unchanged. LogNorm cannot accept zero or negative values, so passing s_vmin == 0 will raise an error or produce invalid output.\",\n      \"suggested_fix\": \"Restore the original check for s_vmin <= 0, e.g.,\\n```python\\nif isinstance(self.norm, mcolors.LogNorm) and s_vmin <= 0:\\n    s_vmin = np.finfo(scaled_dtype).eps\\n```\",\n      \"confidence\": 0.97\n    }\n  ]\n}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-120b",
+  "actual_model": "openai/gpt-oss-120b",
+  "usage": {
+    "input_tokens": 742,
+    "output_tokens": 464,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-51f57efb-ea4b-42fb-a882-66fe6e5dd34c",
+  "finish_reason": "stop",
+  "latency_ms": 1472
+}

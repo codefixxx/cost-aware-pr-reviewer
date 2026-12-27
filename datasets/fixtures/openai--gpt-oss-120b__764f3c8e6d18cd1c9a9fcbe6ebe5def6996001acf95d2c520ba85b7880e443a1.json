@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"The new loop checks all dimensions and may access missing indexes, causing runtime errors.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"xarray/core/combine.py\",\n      \"start_line\": 503,\n      \"end_line\": 511,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"HIGH\",\n      \"category\": \"RUNTIME\",\n      \"title\": \"Potential AttributeError when accessing missing indexes\",\n      \"description\": \"Iterating over `concatenated.dims` includes dimensions that may not have an entry in `concatenated.indexes`. `indexes = concatenated.indexes.get(dim)` can return None, and the subsequent attribute access (`indexes.is_monotonic_increasing`) will raise an AttributeError, breaking the function.\",\n      \"suggested_fix\": \"Restrict the check to dimensions that actually have indexes, e.g., `if dim in concatenated.indexes:` before accessing monotonicity, or revert to using `concat_dims` as originally intended.\",\n      \"confidence\": 0.97\n    }\n  ]\n}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-120b",
+  "actual_model": "openai/gpt-oss-120b",
+  "usage": {
+    "input_tokens": 786,
+    "output_tokens": 620,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-4e4442a2-369e-4f8d-9f3b-d2a6bed3c6e4",
+  "finish_reason": "stop",
+  "latency_ms": 1842
+}

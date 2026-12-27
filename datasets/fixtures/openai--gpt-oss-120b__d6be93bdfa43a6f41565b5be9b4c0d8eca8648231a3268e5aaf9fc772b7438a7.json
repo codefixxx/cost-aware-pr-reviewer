@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"Regression: custom timeoutErrorMessage config is ignored, altering error semantics.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"lib/adapters/http.js\",\n      \"start_line\": 424,\n      \"end_line\": 432,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"MEDIUM\",\n      \"category\": \"LOGIC\",\n      \"title\": \"Removed support for config.timeoutErrorMessage\",\n      \"description\": \"The modification drops the handling of the `config.timeoutErrorMessage` option, always using a generic timeout message. This changes the public API behavior and may break callers that rely on custom messages.\",\n      \"suggested_fix\": \"Re‑introduce the conditional logic that uses `config.timeoutErrorMessage` when provided, preserving the original behavior.\",\n      \"confidence\": 0.96\n    }\n  ]\n}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-120b",
+  "actual_model": "openai/gpt-oss-120b",
+  "usage": {
+    "input_tokens": 729,
+    "output_tokens": 675,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-59b25f8a-5741-4a2d-98c0-de5e97c45d4d",
+  "finish_reason": "stop",
+  "latency_ms": 1663
+}

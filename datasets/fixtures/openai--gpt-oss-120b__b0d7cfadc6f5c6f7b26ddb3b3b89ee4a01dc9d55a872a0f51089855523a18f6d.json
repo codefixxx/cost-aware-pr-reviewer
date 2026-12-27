@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"Removal of isUpdateExpression handling may cause missing parentheses for postfix update expressions, leading to incorrect generated code.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"packages/babel-generator/src/node/parentheses.ts\",\n      \"start_line\": 5,\n      \"end_line\": 5,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"HIGH\",\n      \"category\": \"LOGIC\",\n      \"title\": \"Removed import of isUpdateExpression\",\n      \"description\": \"The import of `isUpdateExpression` was removed while the function still references it elsewhere, causing a compile-time error or undefined reference.\",\n      \"suggested_fix\": \"Re‑add the import statement for `isUpdateExpression` or remove all its usages.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"file_path\": \"packages/babel-generator/src/node/parentheses.ts\",\n      \"start_line\": 415,\n      \"end_line\": 415,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"HIGH\",\n      \"category\": \"LOGIC\",\n      \"title\": \"Removed postfix update expression parentheses check\",\n      \"description\": \"The condition `(isUpdateExpression(parent) && !parent.prefix)` was removed, so postfix update expressions (e.g., `i++`) may no longer be wrapped in parentheses when required, potentially producing invalid or mis‑interpreted output.\",\n      \"suggested_fix\": \"Restore the check for postfix update expressions or ensure equivalent handling elsewhere.\",\n      \"confidence\": 0.93\n    }\n  ]\n}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-120b",
+  "actual_model": "openai/gpt-oss-120b",
+  "usage": {
+    "input_tokens": 703,
+    "output_tokens": 591,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-21a3c783-aea0-4572-bf62-8c8c3b19cadf",
+  "finish_reason": "stop",
+  "latency_ms": 1728
+}

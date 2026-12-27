@@ -1,0 +1,16 @@
+{
+  "content": "```json\n{\n  \"summary\": \"The PR removes validation checking if a blueprint name is empty, which could lead to malformed blueprint registrations and runtime errors.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"src/flask/blueprints.py\",\n      \"start_line\": 190,\n      \"end_line\": 193,\n      \"line_side\": \"LEFT\",\n      \"severity\": \"MEDIUM\",\n      \"category\": \"RELIABILITY\",\n      \"title\": \"Removed empty blueprint name validation\",\n      \"description\": \"Removing the check for an empty blueprint name allows instantiation with empty or falsy names, which can cause downstream routing and registration issues.\",\n      \"suggested_fix\": \"Restore the check: if not name: raise ValueError(\\\"'name' may not be empty.\\\")\",\n      \"confidence\": 0.95\n    }\n  ]\n}\n```",
+  "provider": "gemini",
+  "requested_model": "gemini-3.5-flash-lite",
+  "actual_model": "gemini-3.5-flash-lite",
+  "usage": {
+    "input_tokens": 609,
+    "output_tokens": 217,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "wdIwa4PkF9y54t4P-8jD6Ag",
+  "finish_reason": "stop",
+  "latency_ms": 2546
+}

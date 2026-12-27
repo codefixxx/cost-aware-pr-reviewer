@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"Potential off‑by‑one logic error introduced in sentence search start index.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"lucene/analysis/opennlp/src/java/org/apache/lucene/analysis/opennlp/OpenNLPSentenceBreakIterator.java\",\n      \"start_line\": 150,\n      \"end_line\": 152,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"MEDIUM\",\n      \"category\": \"LOGIC\",\n      \"title\": \"Off‑by‑one start index for binary search\",\n      \"description\": \"Changing the initialization of `currentSentence` from `(sentenceStarts.length - 1) / 2` to `sentenceStarts.length / 2` shifts the start index for even‑length arrays, potentially causing the preceding search to miss the correct sentence or loop incorrectly.\",\n      \"suggested_fix\": \"Restore the original calculation or explicitly handle even lengths, e.g., `currentSentence = (sentenceStarts.length - 1) / 2;`\",\n      \"confidence\": 0.92\n    }\n  ]\n}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-120b",
+  "actual_model": "openai/gpt-oss-120b",
+  "usage": {
+    "input_tokens": 679,
+    "output_tokens": 525,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-882a2a90-7256-4d71-818d-3cf85845e7d4",
+  "finish_reason": "stop",
+  "latency_ms": 1730
+}

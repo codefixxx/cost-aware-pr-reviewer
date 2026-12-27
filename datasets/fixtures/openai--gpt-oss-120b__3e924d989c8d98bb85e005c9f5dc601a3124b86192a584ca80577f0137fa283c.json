@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"Potential logic error due to reordered cleanup of expressionScope\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"packages/babel-parser/src/parser/expression.js\",\n      \"start_line\": 2444,\n      \"end_line\": 2452,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"MEDIUM\",\n      \"category\": \"LOGIC\",\n      \"title\": \"Incorrect order of expressionScope exit\",\n      \"description\": \"The `expressionScope.exit()` call was moved before restoring `this.state.labels`. If `exit()` relies on the label state, this reordering can leave the parser in an inconsistent state and cause runtime errors during parsing.\",\n      \"suggested_fix\": \"Restore the original order: keep `this.expressionScope.exit()` after `this.state.labels = oldLabels;` or ensure any dependent cleanup occurs after label restoration.\",\n      \"confidence\": 0.88\n    }\n  ]\n}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-120b",
+  "actual_model": "openai/gpt-oss-120b",
+  "usage": {
+    "input_tokens": 618,
+    "output_tokens": 475,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-27f0ac69-2f94-492d-91cc-03bbc5fd6056",
+  "finish_reason": "stop",
+  "latency_ms": 1474
+}

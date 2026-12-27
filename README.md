@@ -117,14 +117,24 @@ python -m app.evaluation.cli run --experiment routed --mode EVALUATION
 | Gemini `gemini-3.5-flash` (large) | 15 / 15 | 100.00% | 63.64% | 65.22% | 77.78% | 0.00% | 27.2s |
 | Gemini `routed` | 27 / 3 | 94.74% | 85.71% | 86.96% | 90.00% | 14.29% | — |
 
-### 2. Real Bug-Fix Benchmark (`datasets/manifests/swebench-v1.json`, 15 `SWE-bench_Verified` PRs)
+### 2. Real Bug-Fix Benchmark (`SWE-bench_Verified` + `SWE-bench_Multilingual`)
+
+#### Batch 1 (`datasets/manifests/swebench-v1.json`, 15 Python PRs)
 
 | Provider / Model | Completed / Failed | Precision | Strict Recall | Line-Match Recall | F1 Score | Output Tokens | Latency (p50 / p95) |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Gemini `gemini-3.5-flash-lite` (small) | 15 / 0 | 88.89% | 72.73% | 80.00% | 80.00% | 3,473 | 2.5s / 3.6s |
 | Groq `gpt-oss-120b` (large) | 14 / 1 | 76.92% | 76.92% | 80.00% | 76.92% | 9,024 | 2.0s / 14.9s |
 
-*(Hybrid mode is also supported via `SMALL_PROVIDER=gemini`, `LARGE_PROVIDER=groq`, and `MODELS_CONFIG_PATH=configs/models.hybrid.yaml`.)*
+#### Batch 2 (`datasets/manifests/swebench-v2.json`, 25 Multi-Language PRs: Python, JS, TS, Java)
+
+| Provider / Strategy | Completed / Failed | Precision | Strict Recall | Line-Match Recall | F1 Score | Output Tokens | Latency (p50 / p95) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Gemini `gemini-3.5-flash-lite` (small) | 25 / 0 | 85.71% | 54.55% | 80.00% | 66.67% | 5,842 | 2.6s / 3.9s |
+| Groq `gpt-oss-120b` (large) | 23 / 2 | 87.50% | 66.67% | 72.00% | 75.68% | 14,691 | 2.0s / 16.2s |
+| **Hybrid `routed` (`flash-lite` + `120b`)** | **25 / 0** | **87.50%** | 58.33% | **80.00%** | 70.00% | 7,843 | — *(replay)* |
+
+*(Hybrid mode is configured via `SMALL_PROVIDER=gemini`, `LARGE_PROVIDER=groq`, and `MODELS_CONFIG_PATH=configs/models.hybrid.yaml`.)*
 
 ---
 

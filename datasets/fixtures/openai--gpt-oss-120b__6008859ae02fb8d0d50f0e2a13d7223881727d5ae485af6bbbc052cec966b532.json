@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"Potential runtime error due to passing incorrect argument type to ToolLineHandles.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"lib/matplotlib/widgets.py\",\n      \"start_line\": 2156,\n      \"end_line\": 2156,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"MEDIUM\",\n      \"category\": \"RUNTIME\",\n      \"title\": \"Incorrect argument passed to ToolLineHandles\",\n      \"description\": \"The code now passes `self.extents` (likely a 4‑tuple) as the position argument to `ToolLineHandles`, whereas the original implementation passed a 2‑tuple of axis bounds. If `ToolLineHandles` expects a 2‑element sequence, this will raise a TypeError or produce incorrect handle placement at runtime.\",\n      \"suggested_fix\": \"Replace `self.extents` with the appropriate axis bounds, e.g., `self.ax.get_xbound()` or `self.ax.get_ybound()` based on `self.direction`, matching the original logic.\",\n      \"confidence\": 0.88\n    }\n  ]\n}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-120b",
+  "actual_model": "openai/gpt-oss-120b",
+  "usage": {
+    "input_tokens": 691,
+    "output_tokens": 1287,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-366c75c4-7f48-4de8-adcd-624de08d1351",
+  "finish_reason": "stop",
+  "latency_ms": 2391
+}

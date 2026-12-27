@@ -1,0 +1,16 @@
+{
+  "content": "```json\n{\n  \"summary\": \"The PR replaces dictionary key assignment with a new dictionary literal inside an if-block, but loses subsequent additions or scope if `hist_kwargs` is used elsewhere.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"lib/matplotlib/axes/_axes.py\",\n      \"start_line\": 6689,\n      \"end_line\": 6690,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"MEDIUM\",\n      \"category\": \"RUNTIME\",\n      \"title\": \"Potential NameError or loss of dictionary mutation\",\n      \"description\": \"Reassigning hist_kwargs to a new dict literal shadows any previously defined dictionary or fails if hist_kwargs needs to accumulate keys.\",\n      \"suggested_fix\": \"Restore hist_kwargs['density'] = density or ensure hist_kwargs is properly initialized.\",\n      \"confidence\": 0.8\n    }\n  ]\n}\n```",
+  "provider": "gemini",
+  "requested_model": "gemini-3.5-flash-lite",
+  "actual_model": "gemini-3.5-flash-lite",
+  "usage": {
+    "input_tokens": 638,
+    "output_tokens": 227,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "htIwa5OWJKfKqfkPocKVIQ",
+  "finish_reason": "stop",
+  "latency_ms": 2879
+}

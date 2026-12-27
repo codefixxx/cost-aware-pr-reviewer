@@ -1,0 +1,16 @@
+{
+  "content": "```json\n{\n  \"summary\": \"The midpoint calculation for `preceding(int pos)` was changed to use integer division without subtracting one, which incorrectly biases the initial search position and can cause an IndexOutOfBoundsException.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"lucene/analysis/opennlp/src/java/org/apache/lucene/analysis/opennlp/OpenNLPSentenceBreakIterator.java\",\n      \"start_line\": 151,\n      \"end_line\": 151,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"HIGH\",\n      \"category\": \"RUNTIME\",\n      \"title\": \"Incorrect midpoint calculation leading to potential IndexOutOfBoundsException\",\n      \"description\": \"Setting `currentSentence = sentenceStarts.length / 2` instead of `(sentenceStarts.length - 1) / 2` causes the initial index to be out of bounds if `sentenceStarts` is accessed or if the binary search bounds assume a valid zero-based index for the last element.\",\n      \"suggested_fix\": \"Restore the `- 1` in the midpoint calculation: `currentSentence = (sentenceStarts.length - 1) / 2;`\",\n      \"confidence\": 0.95\n    }\n  ]\n}\n```",
+  "provider": "gemini",
+  "requested_model": "gemini-3.5-flash-lite",
+  "actual_model": "gemini-3.5-flash-lite",
+  "usage": {
+    "input_tokens": 682,
+    "output_tokens": 302,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "OtIwa7nfIty54t4P-8jD6Ag",
+  "finish_reason": "stop",
+  "latency_ms": 2492
+}

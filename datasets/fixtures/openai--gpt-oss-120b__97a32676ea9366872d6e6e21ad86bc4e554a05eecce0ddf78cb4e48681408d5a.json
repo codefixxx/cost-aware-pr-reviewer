@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"No actionable defects introduced by the changes.\",\n  \"review_status\": \"NO_ISSUES\",\n  \"findings\": []\n}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-120b",
+  "actual_model": "openai/gpt-oss-120b",
+  "usage": {
+    "input_tokens": 801,
+    "output_tokens": 282,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-a8e13124-1c29-4f27-9dc9-d2b71dacf45b",
+  "finish_reason": "stop",
+  "latency_ms": 1343
+}

@@ -1,0 +1,16 @@
+{
+  "content": "```json\n{\n  \"summary\": \"The PR removes the normalization of the HTTP request method via `builtin_str(method)`, which can cause runtime errors in Python 3 if the method is passed as a `bytes` or `str` incompatible with string operations.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"requests/sessions.py\",\n      \"start_line\": 309,\n      \"end_line\": 315,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"HIGH\",\n      \"category\": \"RUNTIME\",\n      \"title\": \"Removal of method normalization can lead to TypeError on non-native strings\",\n      \"description\": \"Removing `builtin_str(method)` means `method` is no longer coerced to the native string type, causing `method.upper()` to fail with a `TypeError` if a `bytes` object is passed on Python 3.\",\n      \"suggested_fix\": \"Restore `method = builtin_str(method)` before calling `method.upper()`.\",\n      \"confidence\": 0.95\n    }\n  ]\n}\n```",
+  "provider": "gemini",
+  "requested_model": "gemini-3.5-flash-lite",
+  "actual_model": "gemini-3.5-flash-lite",
+  "usage": {
+    "input_tokens": 739,
+    "output_tokens": 261,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "0NIwa9CENpe-4t4Pweuf0QI",
+  "finish_reason": "stop",
+  "latency_ms": 2496
+}

@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"The PR removes logic that ensured `avail_cpu` defaults to at least 1 when cpu shares result in 0 available CPUs, which can cause runtime errors or division by zero in multiprocessing pools.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"pylint/lint/run.py\",\n      \"start_line\": 58,\n      \"end_line\": 64,\n      \"line_side\": \"LEFT\",\n      \"severity\": \"HIGH\",\n      \"category\": \"RUNTIME\",\n      \"title\": \"Removal of zero-CPU safeguard can cause invalid CPU counts\",\n      \"description\": \"Removing the check for `avail_cpu == 0` allows `_query_cpu()` to return `0` when constrained in containers or Kubernetes pods with fractional CPU limits, leading to potential division by zero or invalid process pool configurations downstream.\",\n      \"suggested_fix\": \"Restore the check: if avail_cpu == 0: avail_cpu = 1\",\n      \"confidence\": 0.95\n    }\n  ]\n}",
+  "provider": "gemini",
+  "requested_model": "gemini-3.5-flash-lite",
+  "actual_model": "gemini-3.5-flash-lite",
+  "usage": {
+    "input_tokens": 690,
+    "output_tokens": 252,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "_dIwa7rbDoOp4t4PrczhuQw",
+  "finish_reason": "stop",
+  "latency_ms": 2039
+}

@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"Removed early exit for min_lines == 0 may cause excessive computation or errors.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"pylint/checkers/similar.py\",\n      \"start_line\": 393,\n      \"end_line\": 394,\n      \"line_side\": \"LEFT\",\n      \"severity\": \"HIGH\",\n      \"category\": \"PERFORMANCE\",\n      \"title\": \"Missing guard for zero min_lines\",\n      \"description\": \"The early return when `self.min_lines == 0` was removed, allowing `run()` to compute similarities even when the minimum line threshold is zero, which can lead to huge O(N²) work or unexpected behavior.\",\n      \"suggested_fix\": \"Re‑add the guard or explicitly handle the zero case before calling `_compute_sims()`.\",\n      \"confidence\": 0.92\n    }\n  ]\n}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-120b",
+  "actual_model": "openai/gpt-oss-120b",
+  "usage": {
+    "input_tokens": 654,
+    "output_tokens": 687,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-855ce403-2edf-4022-a0cf-09ac023f3d3b",
+  "finish_reason": "stop",
+  "latency_ms": 1794
+}

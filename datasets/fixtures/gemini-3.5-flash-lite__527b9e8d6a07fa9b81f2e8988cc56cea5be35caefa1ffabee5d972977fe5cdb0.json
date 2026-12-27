@@ -1,0 +1,16 @@
+{
+  "content": "```json\n{\n  \"summary\": \"The PR removes quotes around the `qop` directive value in HTTP Digest authentication, potentially violating RFC 2617 / RFC 7616 specifications.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"requests/auth.py\",\n      \"start_line\": 147,\n      \"end_line\": 147,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"MEDIUM\",\n      \"category\": \"RELIABILITY\",\n      \"title\": \"Unquoted qop parameter in Digest authentication\",\n      \"description\": \"RFC 2617 and RFC 7616 specify that the qop directive value should be a quoted-string (e.g., qop=\\\"auth\\\"). Removing quotes may cause some server-side digest implementations to reject the Authorization header.\",\n      \"suggested_fix\": \"Restore the quotes around the qop value: base += ', qop=\\\"auth\\\", nc=%s, cnonce=\\\"%s\\\"' % (ncvalue, cnonce)\",\n      \"confidence\": 0.9\n    }\n  ]\n}\n```",
+  "provider": "gemini",
+  "requested_model": "gemini-3.5-flash-lite",
+  "actual_model": "gemini-3.5-flash-lite",
+  "usage": {
+    "input_tokens": 744,
+    "output_tokens": 268,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "2NIwa77BFK204t4PotvogAo",
+  "finish_reason": "stop",
+  "latency_ms": 3159
+}

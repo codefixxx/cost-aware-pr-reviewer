@@ -1,0 +1,16 @@
+{
+  "content": "```json\n{\n  \"summary\": \"Removed `clear` method from `LogCaptureHandler` while calling it in `LogCaptureFixture.clear`, which causes an AttributeError at runtime.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"src/_pytest/logging.py\",\n      \"start_line\": 443,\n      \"end_line\": 443,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"CRITICAL\",\n      \"category\": \"RUNTIME\",\n      \"title\": \"Call to deleted method causes AttributeError\",\n      \"description\": \"LogCaptureFixture.clear calls self.handler.clear(), but the clear method on LogCaptureHandler was removed, leaving only reset(). This will raise an AttributeError whenever clear() is invoked.\",\n      \"suggested_fix\": \"Restore the clear() method on LogCaptureHandler or update LogCaptureFixture.clear() to call self.handler.reset() correctly.\",\n      \"confidence\": 1.0\n    }\n  ]\n}\n```",
+  "provider": "gemini",
+  "requested_model": "gemini-3.5-flash-lite",
+  "actual_model": "gemini-3.5-flash-lite",
+  "usage": {
+    "input_tokens": 864,
+    "output_tokens": 238,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "C9Mwa8P7BafKqfkPocKVIQ",
+  "finish_reason": "stop",
+  "latency_ms": 3178
+}

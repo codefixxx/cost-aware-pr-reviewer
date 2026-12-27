@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"Removed cloning and state propagation for combined_queries in Query.clone() and Query.set_empty(), which breaks combined query operations.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"django/db/models/sql/query.py\",\n      \"start_line\": 305,\n      \"end_line\": 305,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"HIGH\",\n      \"category\": \"LOGIC\",\n      \"title\": \"Combined queries are no longer cloned in Query.clone()\",\n      \"description\": \"Removing the cloning of `combined_queries` means that cloned Query objects will share references to the same underlying combined queries, leading to shared state mutation bugs.\",\n      \"suggested_fix\": \"Restore `obj.combined_queries = tuple(query.clone() for query in self.combined_queries)`.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"file_path\": \"django/db/models/sql/query.py\",\n      \"start_line\": 1778,\n      \"end_line\": 1778,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"HIGH\",\n      \"category\": \"LOGIC\",\n      \"title\": \"set_empty() does not propagate to combined_queries\",\n      \"description\": \"Removing the loop that calls `set_empty()` on `combined_queries` prevents combined queries (e.g., UNIONs) from being correctly marked as empty.\",\n      \"suggested_fix\": \"Restore the loop to call `set_empty()` on each query in `self.combined_queries`.\",\n      \"confidence\": 0.95\n    }\n  ]\n}",
+  "provider": "gemini",
+  "requested_model": "gemini-3.5-flash-lite",
+  "actual_model": "gemini-3.5-flash-lite",
+  "usage": {
+    "input_tokens": 772,
+    "output_tokens": 409,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "cNIwa6azFNjB4t4Pp62YyQg",
+  "finish_reason": "stop",
+  "latency_ms": 3558
+}
