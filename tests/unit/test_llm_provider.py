@@ -13,7 +13,7 @@ from app.integrations.llm.errors import (
     LLMRateLimitError,
     LLMTransientError,
 )
-from app.integrations.llm.factory import build_llm_provider
+from app.integrations.llm.factory import TieredLLMProvider, build_llm_provider
 from app.integrations.llm.groq import GroqProvider
 from app.integrations.llm.mock import MockLLMProvider
 from app.integrations.llm.openai_compat import OpenAICompatProvider
@@ -323,3 +323,19 @@ def test_factory_builds_gemini_provider() -> None:
     assert g_provider._provider_name == "gemini"
 
     assert isinstance(models_cfg, ModelsConfig)
+
+
+def test_factory_builds_hybrid_tiered_provider() -> None:
+    models_cfg = load_models_config(Path("configs/models.hybrid.yaml"))
+    settings = Settings(
+        execution_mode=ExecutionMode.LIVE,
+        small_provider="gemini",
+        large_provider="groq",
+        small_model_id="gemini-3.5-flash-lite",
+        large_model_id="openai/gpt-oss-120b",
+        gemini_api_key=SecretStr("AIza_test"),
+        groq_api_key=SecretStr("gsk_test"),
+        models_config_path=Path("configs/models.hybrid.yaml"),
+    )
+    provider = build_llm_provider(settings, models_cfg)
+    assert isinstance(provider, TieredLLMProvider)

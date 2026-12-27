@@ -1,3 +1,4 @@
+from app.diff.context import extract_enclosing_contexts
 from app.diff.parser import PreparedDiff
 from app.domain.models import PullRequestDiff
 
@@ -48,7 +49,12 @@ def build_system_prompt() -> str:
     return _SYSTEM_PROMPT
 
 
-def build_user_prompt(pr_diff: PullRequestDiff, prepared: PreparedDiff) -> str:
+def build_user_prompt(
+    pr_diff: PullRequestDiff,
+    prepared: PreparedDiff,
+    *,
+    file_contents: dict[str, str] | None = None,
+) -> str:
     """Build the user prompt with untrusted PR metadata and diffs strictly delimited."""
     title = pr_diff.title or "(none)"
     description = pr_diff.description or "(none)"
@@ -67,6 +73,13 @@ def build_user_prompt(pr_diff: PullRequestDiff, prepared: PreparedDiff) -> str:
     for file in prepared.included_files:
         parts.append(f"--- FILE: {file.path} ({file.change_type.value}) ---")
         parts.append(file.patch or "")
+        if file_contents and file.path in file_contents:
+            target_lines = file.hunk_lines or file.changed_lines
+            contexts = extract_enclosing_contexts(file.path, file_contents[file.path], target_lines)
+            if contexts:
+                parts.append("<untrusted_enclosing_context>")
+                parts.extend(contexts)
+                parts.append("</untrusted_enclosing_context>")
 
     parts.append("</untrusted_diff>")
     return "\n".join(parts)
