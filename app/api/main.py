@@ -3,6 +3,7 @@ from collections.abc import Callable
 from typing import Any, Protocol
 from uuid import UUID
 
+import redis as redis_lib
 from fastapi import FastAPI, Header, HTTPException, Request, Response, status
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
@@ -30,6 +31,7 @@ from app.observability.tracing import build_trace_recorder
 from app.persistence.service import ReviewPersistenceService, create_session_factory
 from app.reviewer.orchestrator import ReviewOrchestrator
 from app.reviewer.prompts import PROMPT_VERSION, SCHEMA_VERSION
+from app.workers.tasks import CeleryReviewEnqueuer
 
 
 class ReviewTaskEnqueuer(Protocol):
@@ -65,10 +67,19 @@ def create_app(
 ) -> FastAPI:
     """Create and configure the FastAPI application."""
     active_settings = settings or Settings()
-    active_enqueuer: ReviewTaskEnqueuer = enqueuer or NoOpEnqueuer()
+    auto_wire = os.getenv("AUTO_WIRE_DB", "").lower() == "true"
+    active_enqueuer: ReviewTaskEnqueuer = enqueuer or (
+        CeleryReviewEnqueuer() if auto_wire else NoOpEnqueuer()
+    )
+    active_redis: RedisClientProtocol | None = redis_client
+    if active_redis is None and auto_wire:
+        active_redis = redis_lib.Redis.from_url(
+            active_settings.redis_url,
+            decode_responses=True,
+        )
     active_metrics = metrics or MetricsRecorder()
     active_persistence = persistence
-    if active_persistence is None and os.getenv("AUTO_WIRE_DB", "").lower() == "true":
+    if active_persistence is None and auto_wire:
         active_persistence = ReviewPersistenceService(
             create_session_factory(active_settings.database_url)
         )
@@ -144,9 +155,9 @@ def create_app(
                 content={"status": "ignored", "reason": f"unsupported_action:{event.action}"},
             )
 
-        if redis_client is not None:
+        if active_redis is not None:
             try:
-                claimed = claim_webhook_delivery(redis_client, x_github_delivery)
+                claimed = claim_webhook_delivery(active_redis, x_github_delivery)
             except RedisError as exc:
                 raise HTTPException(
                     status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
