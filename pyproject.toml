@@ -19,6 +19,7 @@ dependencies = [
     "psycopg[binary]>=3.2.3",
     "redis>=5.2.0",
     "celery>=5.4.0",
+    "packaging>=24.0",
     "prometheus-client>=0.21.0",
 ]
 

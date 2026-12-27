@@ -10,6 +10,7 @@ def create_celery_app(settings: Settings | None = None) -> Celery:
         "cost_aware_code_review_bot",
         broker=active.redis_url,
         backend=active.redis_url,
+        include=["app.workers.tasks"],
     )
     celery.conf.update(
         task_serializer="json",

@@ -57,7 +57,7 @@ def test_metrics_endpoint_exposes_prometheus_format() -> None:
     metrics.record_webhook("accepted")
 
     app = create_app(
-        settings=Settings(execution_mode=ExecutionMode.TEST),
+        settings=Settings(_env_file=None, execution_mode=ExecutionMode.TEST),
         metrics=metrics,
     )
     client = TestClient(app)

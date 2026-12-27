@@ -47,7 +47,7 @@ def test_factory_returns_mock_in_test_mode_and_replay_in_eval_mode() -> None:
 def test_factory_returns_groq_in_live_mode() -> None:
     models_cfg = load_models_config(Path("configs/models.yaml"))
     provider = build_llm_provider(
-        Settings(execution_mode=ExecutionMode.LIVE, groq_api_key="gsk_test_123"),
+        Settings(_env_file=None, execution_mode=ExecutionMode.LIVE, groq_api_key="gsk_test_123"),
         models_cfg,
     )
     assert isinstance(provider, GroqProvider)
@@ -314,6 +314,7 @@ def test_factory_builds_gemini_provider() -> None:
     models_cfg = load_models_config(Path("configs/models.yaml"))
 
     gemini_settings = Settings(
+        _env_file=None,
         execution_mode=ExecutionMode.LIVE,
         llm_provider="gemini",
         gemini_api_key=SecretStr("AIza_test"),
