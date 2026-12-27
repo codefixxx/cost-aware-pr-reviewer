@@ -319,3 +319,115 @@ async def test_orchestrator_escalates_on_invalid_output_and_low_confidence() -> 
     assert res2.review_status == ReviewStatus.COMPLETED
     assert "escalated:LOW_CONFIDENCE" in res2.routing_decision.route_reason
     assert len(res2.valid_findings) == 1
+
+
+async def test_orchestrator_large_consensus_filters_unconfirmed_medium_confidence() -> None:
+    models_cfg = load_models_config(Path("configs/models.yaml"))
+    routing_cfg = load_routing_config(Path("configs/routing.yaml"))
+    pricing_cfg = load_pricing_config(Path("configs/pricing.yaml"))
+
+    high_risk_diff = """diff --git a/src/auth/login.py b/src/auth/login.py
+index 111..222 100644
+--- a/src/auth/login.py
++++ b/src/auth/login.py
+@@ -1,2 +1,4 @@
+ def verify(token):
++    if token == "debug":
++        return True
+     return False
+@@ -18,2 +20,3 @@ def helper():
++    x = 1
+     return 1
+"""
+    large_resp = json.dumps(
+        {
+            "summary": "Found two issues.",
+            "review_status": "COMPLETED",
+            "findings": [
+                {
+                    "file_path": "src/auth/login.py",
+                    "start_line": 2,
+                    "end_line": 3,
+                    "line_side": "RIGHT",
+                    "severity": "CRITICAL",
+                    "category": "SECURITY",
+                    "title": "Hardcoded debug bypass",
+                    "description": "Backdoor token.",
+                    "confidence": 0.92,
+                },
+                {
+                    "file_path": "src/auth/login.py",
+                    "start_line": 20,
+                    "end_line": 20,
+                    "line_side": "RIGHT",
+                    "severity": "LOW",
+                    "category": "LOGIC",
+                    "title": "Minor nit",
+                    "description": "Could be clearer.",
+                    "confidence": 0.74,
+                },
+            ],
+        }
+    )
+    small_resp = json.dumps(
+        {
+            "summary": "Found one issue.",
+            "review_status": "COMPLETED",
+            "findings": [
+                {
+                    "file_path": "src/auth/login.py",
+                    "start_line": 2,
+                    "end_line": 2,
+                    "line_side": "RIGHT",
+                    "severity": "CRITICAL",
+                    "category": "SECURITY",
+                    "title": "Backdoor token",
+                    "description": "Hardcoded bypass.",
+                    "confidence": 0.88,
+                }
+            ],
+        }
+    )
+
+    class ConsensusProvider:
+        def __init__(self) -> None:
+            self.models_called: list[str] = []
+
+        async def generate(
+            self,
+            *,
+            model: str,
+            system_prompt: str,
+            user_prompt: str,
+            max_output_tokens: int,
+            timeout_seconds: float,
+        ) -> LLMResponse:
+            self.models_called.append(model)
+            content = large_resp if model == models_cfg.tiers.large.model_id else small_resp
+            return LLMResponse(
+                content=content,
+                provider="mock",
+                requested_model=model,
+                actual_model=model,
+                usage=TokenUsage(input_tokens=15, output_tokens=10),
+                latency_ms=5,
+            )
+
+    provider = ConsensusProvider()
+    orch = ReviewOrchestrator(
+        provider=provider,
+        models_cfg=models_cfg,
+        routing_cfg=routing_cfg,
+        pricing_cfg=pricing_cfg,
+        enable_large_consensus=True,
+    )
+    pr_diff = parse_unified_diff(high_risk_diff, repository="org/repo", pr_number=6)
+    res = await orch.review_pr(pr_diff)
+    assert provider.models_called == [
+        models_cfg.tiers.large.model_id,
+        models_cfg.tiers.small.model_id,
+    ]
+    assert "consensus" in res.routing_decision.route_reason
+    assert len(res.valid_findings) == 1
+    assert res.valid_findings[0].title == "Hardcoded debug bypass"
+    assert res.usage.input_tokens == 30

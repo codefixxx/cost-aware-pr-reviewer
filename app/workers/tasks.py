@@ -1,4 +1,5 @@
 import asyncio
+from typing import cast
 from uuid import UUID
 
 import redis as redis_lib
@@ -17,8 +18,15 @@ from app.core.config import (
     load_pricing_config,
     load_routing_config,
 )
+from app.diff.context import extract_caller_contexts, extract_modified_symbols
+from app.diff.parser import prepare_diff_for_review
 from app.domain.models import PublicationStatus, ReviewStatus
-from app.integrations.github.client import GitHubClientProtocol, HttpGitHubClient, MockGitHubClient
+from app.integrations.github.client import (
+    GitHubAPIError,
+    GitHubClientProtocol,
+    HttpGitHubClient,
+    MockGitHubClient,
+)
 from app.integrations.github.publisher import publish_review_safely
 from app.integrations.github.webhook import GitHubPullRequestEvent
 from app.integrations.llm.base import LLMProvider
@@ -78,8 +86,43 @@ async def execute_pr_review_job(
             pricing_cfg=pricing_cfg,
             cache=cache,
             rate_limiter=rate_limiter,
+            enable_large_consensus=True,
         )
-        result = await orchestrator.review_pr(pr_diff)
+        repo_rules: str | None = None
+        file_contents: dict[str, str] = {}
+        caller_contexts: list[str] = []
+        ref = pr_diff.head_sha or head_sha
+        try:
+            repo_rules = await github_client.fetch_repo_file(
+                repository=repository,
+                path=".review-rules.md",
+                ref=ref,
+            )
+            prepared = prepare_diff_for_review(pr_diff)
+            modified_symbols: list[str] = []
+            for ch_file in prepared.included_files[:5]:
+                modified_symbols.extend(extract_modified_symbols(ch_file.patch))
+                content = await github_client.fetch_repo_file(
+                    repository=repository,
+                    path=ch_file.path,
+                    ref=ref,
+                )
+                if content is not None:
+                    file_contents[ch_file.path] = content
+            if modified_symbols and file_contents:
+                caller_contexts = extract_caller_contexts(
+                    modified_symbols,
+                    file_contents,
+                )
+        except GitHubAPIError:
+            pass
+
+        result = await orchestrator.review_pr(
+            pr_diff,
+            repo_rules=repo_rules,
+            file_contents=file_contents or None,
+            caller_contexts=caller_contexts or None,
+        )
 
         pub_status = PublicationStatus.NOT_APPLICABLE
         if result.review_status != ReviewStatus.FAILED:
@@ -129,9 +172,12 @@ def process_pr_review_task(
         HttpGitHubClient(token=gh_token) if gh_token else MockGitHubClient()
     )
     persistence = ReviewPersistenceService(create_session_factory(settings.database_url))
-    redis_client: RedisClientProtocol = redis_lib.Redis.from_url(
-        settings.redis_url,
-        decode_responses=True,
+    redis_client = cast(
+        RedisClientProtocol,
+        redis_lib.Redis.from_url(
+            settings.redis_url,
+            decode_responses=True,
+        ),
     )
 
     review_id = asyncio.run(
