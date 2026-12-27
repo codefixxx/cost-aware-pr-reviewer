@@ -117,13 +117,14 @@ python -m app.evaluation.cli run --experiment routed --mode EVALUATION
 | Gemini `gemini-3.5-flash` (large) | 15 / 15 | 100.00% | 63.64% | 65.22% | 77.78% | 0.00% | 27.2s |
 | Gemini `routed` | 27 / 3 | 94.74% | 85.71% | 86.96% | 90.00% | 14.29% | — |
 
-### 2. Real GitHub PR Sample (`datasets/manifests/hf-v1.json`, 18 PRs from `ronantakizawa/github-codereview`)
+### 2. Real Bug-Fix Benchmark (`datasets/manifests/swebench-v1.json`, 15 `SWE-bench_Verified` PRs)
 
-| Provider / Model | Completed / Failed | Precision | Strict Recall | Line-Match Recall | Clean-PR FPR | Output Tokens | Latency (p50) |
+| Provider / Model | Completed / Failed | Precision | Strict Recall | Line-Match Recall | F1 Score | Output Tokens | Latency (p50 / p95) |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Groq `gpt-oss-20b` (small) | 13 / 5 | 28.57% | 25.00% | — | 40.00% | 27,934 | 5.1s |
-| Groq `gpt-oss-120b` (large) | 17 / 1 | 25.00% | 33.33% | 69.23% | 20.00% | 9,923 | 8.3s |
-| Gemini `gemini-3.5-flash-lite` (small) | 18 / 0 | 16.67% | 11.11% | 38.46% | 40.00% | 2,660 | 2.1s |
+| Gemini `gemini-3.5-flash-lite` (small) | 15 / 0 | 88.89% | 72.73% | 80.00% | 80.00% | 3,473 | 2.5s / 3.6s |
+| Groq `gpt-oss-120b` (large) | 14 / 1 | 76.92% | 76.92% | 80.00% | 76.92% | 9,024 | 2.0s / 14.9s |
+
+*(Hybrid mode is also supported via `SMALL_PROVIDER=gemini`, `LARGE_PROVIDER=groq`, and `MODELS_CONFIG_PATH=configs/models.hybrid.yaml`.)*
 
 ---
 
