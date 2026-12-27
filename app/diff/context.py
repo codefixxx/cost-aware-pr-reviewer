@@ -90,12 +90,11 @@ def extract_enclosing_contexts(
         return []
 
     ext = PurePosixPath(file_path.replace("\\", "/")).suffix.lower()
+    spans: list[tuple[int, int]] = []
     if ext == ".py":
         spans = _extract_python_spans(file_source, target_lines)
     elif ext in {".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs", ".go", ".java"}:
         spans = _extract_brace_spans(lines, target_lines)
-    else:
-        spans = []
 
     if not spans:
         min_ln = min(target_lines)
@@ -116,4 +115,82 @@ def extract_enclosing_contexts(
         remaining -= len(block)
         if remaining <= 0:
             break
+    return snippets
+
+
+_SYMBOL_DEF_RE = re.compile(
+    r"(?:def|async\s+def|function|func)\s+([A-Za-z_]\w*)\s*\("
+)
+
+
+def extract_modified_symbols(patch: str | None) -> list[str]:
+    """Extract function/method names defined or modified in a unified diff patch."""
+    if not patch:
+        return []
+    symbols: list[str] = []
+    for line in patch.splitlines():
+        if line.startswith(("@@ ", "+", "-")) and not line.startswith(("+++ ", "--- ")):
+            for match in _SYMBOL_DEF_RE.finditer(line):
+                name = match.group(1)
+                if name not in symbols and not name.startswith("__"):
+                    symbols.append(name)
+    return symbols
+
+
+def extract_caller_contexts(
+    modified_symbols: list[str],
+    repo_files: dict[str, str],
+    *,
+    excluded_paths: set[str] | None = None,
+    max_chars: int = 2000,
+    max_callers: int = 3,
+    context_radius: int = 4,
+) -> list[str]:
+    """Extract bounded 1-hop call-site windows for modified symbols across repo files."""
+    if not modified_symbols or not repo_files or max_chars <= 0 or max_callers <= 0:
+        return []
+
+    excluded = excluded_paths or set()
+    call_patterns = [
+        (sym, re.compile(rf"\b{re.escape(sym)}\s*\("))
+        for sym in modified_symbols
+    ]
+
+    # Prioritize source files over test files so capping never crowds out production callers.
+    ordered_paths = sorted(
+        (p for p in repo_files if p not in excluded),
+        key=lambda p: ("test" in p.lower(), p),
+    )
+
+    snippets: list[str] = []
+    remaining = max_chars
+    for path in ordered_paths:
+        if len(snippets) >= max_callers:
+            break
+        source = repo_files[path]
+        lines = source.splitlines()
+        if not lines:
+            continue
+        for idx, line_text in enumerate(lines, start=1):
+            if len(snippets) >= max_callers:
+                break
+            stripped = line_text.lstrip()
+            if stripped.startswith(("#", "//", "/*", "*")):
+                continue
+            for sym, pat in call_patterns:
+                if not pat.search(line_text):
+                    continue
+                if re.search(rf"\b(?:def|function|func)\s+{re.escape(sym)}\b", line_text):
+                    continue
+                window = _format_numbered_lines(lines, idx - context_radius, idx + context_radius)
+                block = f"--- CALLER ({sym}) in {path}:{idx} ---\n{window}"
+                if len(block) > remaining:
+                    if remaining < 120:
+                        return snippets
+                    block = block[:remaining].rstrip() + "\n... [truncated]"
+                snippets.append(block)
+                remaining -= len(block)
+                break
+            if remaining <= 0:
+                return snippets
     return snippets

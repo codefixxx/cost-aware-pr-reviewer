@@ -101,6 +101,23 @@ def _combine_usage(first: TokenUsage | None, second: TokenUsage) -> TokenUsage:
     )
 
 
+def _finding_overlaps_any(
+    target: ReviewFinding,
+    peers: list[ReviewFinding],
+    *,
+    line_tolerance: int = 5,
+) -> bool:
+    for peer in peers:
+        if peer.file_path != target.file_path:
+            continue
+        if (
+            target.start_line <= peer.end_line + line_tolerance
+            and peer.start_line <= target.end_line + line_tolerance
+        ):
+            return True
+    return False
+
+
 class ReviewOrchestrator:
     """Coordinates diff prep, routing, caching, rate limiting, LLM call, and validation."""
 
@@ -116,6 +133,7 @@ class ReviewOrchestrator:
         diff_limits: DiffLimits | None = None,
         trace_recorder: TraceRecorderProtocol | None = None,
         metrics: MetricsRecorder | None = None,
+        enable_large_consensus: bool = False,
     ) -> None:
         self._provider = provider
         self._models_cfg = models_cfg
@@ -126,6 +144,7 @@ class ReviewOrchestrator:
         self._diff_limits = diff_limits
         self._trace_recorder = trace_recorder
         self._metrics = metrics
+        self._enable_large_consensus = enable_large_consensus
 
     def _build_cache_inputs(
         self,
@@ -152,7 +171,14 @@ class ReviewOrchestrator:
             routing_config_hash=_hash_text(routing_cfg_payload),
         )
 
-    async def review_pr(self, pr_diff: PullRequestDiff) -> ReviewExecutionResult:
+    async def review_pr(
+        self,
+        pr_diff: PullRequestDiff,
+        *,
+        repo_rules: str | None = None,
+        file_contents: dict[str, str] | None = None,
+        caller_contexts: list[str] | None = None,
+    ) -> ReviewExecutionResult:
         """Run the end-to-end PR review pipeline without publishing to GitHub."""
         start = time.perf_counter()
         prepared = prepare_diff_for_review(pr_diff, limits=self._diff_limits)
@@ -202,8 +228,13 @@ class ReviewOrchestrator:
                     skipped_files=prepared.skipped_files,
                 )
 
-        system_prompt = build_system_prompt()
-        user_prompt = build_user_prompt(pr_diff, prepared)
+        system_prompt = build_system_prompt(repo_rules=repo_rules)
+        user_prompt = build_user_prompt(
+            pr_diff,
+            prepared,
+            file_contents=file_contents,
+            caller_contexts=caller_contexts,
+        )
 
         async def _run_tier(
             target_profile: ModelProfile,
@@ -317,6 +348,46 @@ class ReviewOrchestrator:
                         "model_id": large_profile.model_id,
                         "route_reason": f"{decision.route_reason}+escalated:{escalation_reason}",
                     }
+                )
+
+        if (
+            self._enable_large_consensus
+            and escalation_reason is None
+            and decision.tier == ModelTier.LARGE
+            and validated is not None
+            and validated.valid_findings
+            and self._models_cfg.tiers.small.model_id != decision.model_id
+        ):
+            small_profile = self._models_cfg.tiers.small
+            (
+                cons_validated,
+                cons_usage,
+                _,
+                _,
+                _,
+                _,
+            ) = await _run_tier(small_profile)
+            total_usage = _combine_usage(total_usage, cons_usage)
+            if cons_validated is not None:
+                peer_findings = cons_validated.valid_findings + [
+                    u.finding for u in cons_validated.unanchored_findings
+                ]
+                filtered = [
+                    f
+                    for f in validated.valid_findings
+                    if (f.confidence is not None and f.confidence >= 0.85)
+                    or _finding_overlaps_any(f, peer_findings)
+                ]
+                new_status = (
+                    ReviewStatus.COMPLETED
+                    if (filtered or validated.unanchored_findings)
+                    else ReviewStatus.NO_ISSUES
+                )
+                validated = validated.model_copy(
+                    update={"valid_findings": filtered, "review_status": new_status}
+                )
+                decision = decision.model_copy(
+                    update={"route_reason": f"{decision.route_reason}+consensus"}
                 )
 
         if validated is None:

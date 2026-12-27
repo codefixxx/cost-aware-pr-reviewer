@@ -58,6 +58,15 @@ class GitHubClientProtocol(Protocol):
     ) -> dict[str, Any]:
         ...
 
+    async def fetch_repo_file(
+        self,
+        *,
+        repository: str,
+        path: str,
+        ref: str,
+    ) -> str | None:
+        ...
+
 
 class MockGitHubClient:
     """Deterministic in-memory GitHub client for TEST mode."""
@@ -68,10 +77,12 @@ class MockGitHubClient:
         pr_diff: PullRequestDiff | None = None,
         timeout_after_accepting: bool = False,
         raise_error: GitHubAPIError | None = None,
+        repo_files: dict[str, str] | None = None,
     ) -> None:
         self._pr_diff = pr_diff
         self._timeout_after_accepting = timeout_after_accepting
         self._raise_error = raise_error
+        self._repo_files = repo_files or {}
         self.submitted_reviews: list[dict[str, Any]] = []
 
     async def fetch_pull_request_diff(
@@ -123,6 +134,15 @@ class MockGitHubClient:
         if self._timeout_after_accepting:
             raise httpx.ReadTimeout("Simulated timeout after GitHub accepted review")
         return review_record
+
+    async def fetch_repo_file(
+        self,
+        *,
+        repository: str,
+        path: str,
+        ref: str,
+    ) -> str | None:
+        return self._repo_files.get(path)
 
 
 def _parse_retry_after(headers: httpx.Headers) -> float | None:
@@ -307,3 +327,23 @@ class HttpGitHubClient:
             _raise_for_github_error(resp)
             data = resp.json()
             return data if isinstance(data, dict) else {}
+
+    async def fetch_repo_file(
+        self,
+        *,
+        repository: str,
+        path: str,
+        ref: str,
+    ) -> str | None:
+        headers = dict(self._headers())
+        headers["Accept"] = "application/vnd.github.raw+json"
+        async with httpx.AsyncClient(timeout=self._timeout) as client:
+            resp = await client.get(
+                f"{self._base_url}/repos/{repository}/contents/{path}",
+                headers=headers,
+                params={"ref": ref},
+            )
+            if resp.status_code == 404:
+                return None
+            _raise_for_github_error(resp)
+            return resp.text

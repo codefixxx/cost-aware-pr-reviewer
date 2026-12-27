@@ -1,6 +1,10 @@
-from app.diff.context import extract_enclosing_contexts
+from app.diff.context import (
+    extract_caller_contexts,
+    extract_enclosing_contexts,
+    extract_modified_symbols,
+)
 from app.diff.parser import parse_unified_diff, prepare_diff_for_review
-from app.reviewer.prompts import build_user_prompt
+from app.reviewer.prompts import build_system_prompt, build_user_prompt
 
 
 def test_extract_python_enclosing_function_ast() -> None:
@@ -59,3 +63,33 @@ def test_build_user_prompt_includes_enclosing_context_when_provided() -> None:
     prompt = build_user_prompt(pr_diff, prepared, file_contents={"src/app.py": source})
     assert "<untrusted_enclosing_context>" in prompt
     assert "def process_items" in prompt
+
+
+def test_extract_modified_symbols_and_bounded_caller_contexts() -> None:
+    patch = (
+        "@@ -1,2 +1,3 @@ def calculate_tax(amount):\n"
+        "+    if amount < 0:\n"
+        "+        raise ValueError('neg')\n"
+    )
+    symbols = extract_modified_symbols(patch)
+    assert symbols == ["calculate_tax"]
+
+    repo_files = {
+        "tests/test_tax.py": "def test_it():\n    assert calculate_tax(10) == 1\n",
+        "src/checkout.py": (
+            "def finish_order(total: float) -> float:\n"
+            "    tax = calculate_tax(total)\n"
+            "    return total + tax\n"
+        ),
+    }
+    callers = extract_caller_contexts(symbols, repo_files, max_chars=2000, max_callers=1)
+    assert len(callers) == 1
+    # Production file prioritized over tests/ under max_callers=1
+    assert "src/checkout.py" in callers[0]
+    assert "calculate_tax(total)" in callers[0]
+
+
+def test_repo_rules_included_in_system_prompt_bounded() -> None:
+    sys_prompt = build_system_prompt(repo_rules="Always check actor.is_admin before delete.")
+    assert "<untrusted_repo_rules>" in sys_prompt
+    assert "actor.is_admin" in sys_prompt

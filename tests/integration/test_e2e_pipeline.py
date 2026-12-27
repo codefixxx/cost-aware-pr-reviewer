@@ -190,7 +190,7 @@ async def test_full_e2e_webhook_to_worker_cache_persistence_github_and_metrics()
         assert review_data["review_status"] == ReviewStatus.COMPLETED.value
         assert review_data["publication_status"] == PublicationStatus.PUBLISHED.value
         assert review_data["requested_model"] == "openai/gpt-oss-120b"
-        assert review_data["route_reason"] == "high_risk_path"
+        assert review_data["route_reason"].startswith("high_risk_path")
         statuses = {f["finding_status"] for f in review_data["findings"]}
         assert statuses == {FindingStatus.VALID.value, FindingStatus.UNANCHORED.value}
 
