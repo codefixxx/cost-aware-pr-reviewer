@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"Removal of postfix update expression handling may generate incorrect code without needed parentheses.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"packages/babel-generator/src/node/parentheses.ts\",\n      \"start_line\": 5,\n      \"end_line\": 5,\n      \"line_side\": \"LEFT\",\n      \"severity\": \"HIGH\",\n      \"category\": \"LOGIC\",\n      \"title\": \"Removed isUpdateExpression import without replacement\",\n      \"description\": \"The import of `isUpdateExpression` was removed while the function previously relied on it to detect postfix update expressions that need parentheses. This may cause a compile error if other parts of the file still reference the identifier, or silently drop needed parentheses.\",\n      \"suggested_fix\": \"Re‑add the `isUpdateExpression` import if the identifier is still used elsewhere, or ensure the function no longer references it.\",\n      \"confidence\": 0.92\n    },\n    {\n      \"file_path\": \"packages/babel-generator/src/node/parentheses.ts\",\n      \"start_line\": 415,\n      \"end_line\": 415,\n      \"line_side\": \"LEFT\",\n      \"severity\": \"CRITICAL\",\n      \"category\": \"LOGIC\",\n      \"title\": \"Missing parentheses handling for postfix update expressions\",\n      \"description\": \"The condition `(isUpdateExpression(parent) && !parent.prefix)` was removed from `isFirstInContext`. Without this check, postfix update expressions (e.g., `i++`) may be emitted without surrounding parentheses when required, leading to syntactically incorrect or semantically altered generated code.\",\n      \"suggested_fix\": \"Restore the check for postfix update expressions or add equivalent logic to ensure correct parenthesization.\",\n      \"confidence\": 0.96\n    }\n  ]\n}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-120b",
+  "actual_model": "openai/gpt-oss-120b",
+  "usage": {
+    "input_tokens": 857,
+    "output_tokens": 843,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-c7c530ab-e1aa-4789-a34d-ca56883be11b",
+  "finish_reason": "stop",
+  "latency_ms": 2070
+}

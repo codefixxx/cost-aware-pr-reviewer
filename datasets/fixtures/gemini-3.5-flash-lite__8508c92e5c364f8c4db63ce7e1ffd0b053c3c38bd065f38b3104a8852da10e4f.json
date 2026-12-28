@@ -1,0 +1,16 @@
+{
+  "content": "```json\n{\n  \"summary\": \"The PR changes coordinate monotonicity checks from `concat_dims` to all dimensions present in the concatenated dataset, which may raise errors on non-indexed dimensions or unmonotonic auxiliary dimensions.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"xarray/core/combine.py\",\n      \"start_line\": 504,\n      \"end_line\": 509,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"HIGH\",\n      \"category\": \"RUNTIME\",\n      \"title\": \"Potential AttributeError on unindexed dimensions without indexes\",\n      \"description\": \"Iterating over `concatenated.dims` and checking `concatenated.indexes.get(dim)` can return None if a dimension has no corresponding Index (e.g. unindexed dimensions or dimension coordinates that are not PandasIndexes), leading to an AttributeError when accessing `.is_monotonic_increasing` on None.\",\n      \"suggested_fix\": \"Ensure `indexes` is not None before checking monotonicity: `if indexes is not None and not (indexes.is_monotonic_increasing or indexes.is_monotonic_decreasing):`\",\n      \"confidence\": 0.95\n    }\n  ]\n}\n```",
+  "provider": "gemini",
+  "requested_model": "gemini-3.5-flash-lite",
+  "actual_model": "gemini-3.5-flash-lite",
+  "usage": {
+    "input_tokens": 1591,
+    "output_tokens": 285,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "Bv8xa5eSKq6K4t4Pk8nxsAc",
+  "finish_reason": "stop",
+  "latency_ms": 2093
+}

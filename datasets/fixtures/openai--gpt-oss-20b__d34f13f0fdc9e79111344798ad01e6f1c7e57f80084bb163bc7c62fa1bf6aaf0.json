@@ -1,0 +1,16 @@
+{
+  "content": "{\"summary\":\"The IntervalIterator implementation has been altered to always report exhaustion, preventing any intervals from being returned.\",\"review_status\":\"COMPLETED\",\"findings\":[{\"file_path\":\"lucene/queries/src/java/org/apache/lucene/queries/intervals/IntervalBuilder.java\",\"start_line\":242,\"end_line\":272,\"line_side\":\"RIGHT\",\"severity\":\"HIGH\",\"category\":\"LOGIC\",\"title\":\"Iterator always reports exhausted, never yields intervals\",\"description\":\"The IntervalIterator now always returns NO_MORE_DOCS from docID(), nextDoc(), and advance(), and the exhausted flag has been removed. This causes the iterator to be considered exhausted immediately, so no intervals are produced and queries that rely on this iterator will return empty results.\",\"suggested_fix\":\"Restore the exhausted flag logic: keep a boolean exhausted = false; in docID() return exhausted ? NO_MORE_DOCS : -1; and set exhausted = true in nextDoc() and advance().\",\"confidence\":1.0}]}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-20b",
+  "actual_model": "openai/gpt-oss-20b",
+  "usage": {
+    "input_tokens": 747,
+    "output_tokens": 861,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-aa559289-7108-4350-a963-8fcdc8414361",
+  "finish_reason": "stop",
+  "latency_ms": 1878
+}

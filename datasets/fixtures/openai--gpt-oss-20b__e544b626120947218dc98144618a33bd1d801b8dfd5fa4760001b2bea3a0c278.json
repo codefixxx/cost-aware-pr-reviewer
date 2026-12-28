@@ -1,0 +1,16 @@
+{
+  "content": "{\"summary\":\"Removal of fallback for unlimited body length may cause request failures for large payloads.\",\"review_status\":\"COMPLETED\",\"findings\":[{\"file_path\":\"lib/adapters/http.js\",\"start_line\":280,\"end_line\":282,\"line_side\":\"LEFT\",\"severity\":\"HIGH\",\"category\":\"LOGIC\",\"title\":\"Missing fallback for unlimited body length\",\"description\":\"When config.maxBodyLength is set to -1, the code no longer sets options.maxBodyLength to Infinity, causing the default limit of follow-redirects to apply and potentially rejecting large request bodies.\",\"suggested_fix\":\"Re‑add the else block that sets options.maxBodyLength = Infinity when config.maxBodyLength <= -1.\",\"confidence\":1.0}]}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-20b",
+  "actual_model": "openai/gpt-oss-20b",
+  "usage": {
+    "input_tokens": 642,
+    "output_tokens": 1004,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-5a2e4043-b73a-4849-9781-c6400de23b71",
+  "finish_reason": "stop",
+  "latency_ms": 1964
+}

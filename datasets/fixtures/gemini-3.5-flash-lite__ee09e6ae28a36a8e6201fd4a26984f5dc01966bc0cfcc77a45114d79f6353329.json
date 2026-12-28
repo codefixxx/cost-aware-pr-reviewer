@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"The PR incorrectly attempts to use `SimpleLazyObject` as a decorator on a function rather than instantiating it with a callable.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"django/views/generic/base.py\",\n      \"start_line\": 172,\n      \"end_line\": 181,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"CRITICAL\",\n      \"category\": \"RUNTIME\",\n      \"title\": \"Incorrect usage of SimpleLazyObject as a decorator\",\n      \"description\": \"`SimpleLazyObject` expects a callable as its first argument, but it is being used as a decorator (`@SimpleLazyObject`), which will raise a TypeError at runtime when wrapping `access_value` because `SimpleLazyObject` is not a valid decorator function.\",\n      \"suggested_fix\": \"context_kwargs[key] = SimpleLazyObject(access_value)\",\n      \"confidence\": 1.0\n    }\n  ]\n}",
+  "provider": "gemini",
+  "requested_model": "gemini-3.5-flash-lite",
+  "actual_model": "gemini-3.5-flash-lite",
+  "usage": {
+    "input_tokens": 1586,
+    "output_tokens": 239,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "0P4xa7OELuzD694Pydm28A0",
+  "finish_reason": "stop",
+  "latency_ms": 1943
+}

@@ -1,0 +1,16 @@
+{
+  "content": "{\"summary\":\"Monotonicity check removed due to incorrect dimension filtering, potentially allowing non‑monotonic indexes.\",\"review_status\":\"COMPLETED\",\"findings\":[{\"file_path\":\"xarray/core/combine.py\",\"start_line\":501,\"end_line\":507,\"line_side\":\"RIGHT\",\"severity\":\"HIGH\",\"category\":\"LOGIC\",\"title\":\"Monotonicity check removed due to incorrect dimension filtering\",\"description\":\"The new code loops over all dimensions of the concatenated object but incorrectly checks `if dim in concatenated`, which tests for variable names, not dimension names. As a result, the monotonicity check is never executed, allowing non‑monotonic indexes to pass through and potentially cause downstream errors.\",\"suggested_fix\":\"Replace the loop with the original logic: iterate over concat_dims and perform the monotonicity check, or adjust the condition to check for dimension presence correctly, e.g., `if dim in concatenated.dims` or simply remove the `if` guard.\",\"confidence\":1.0}]}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-20b",
+  "actual_model": "openai/gpt-oss-20b",
+  "usage": {
+    "input_tokens": 786,
+    "output_tokens": 1471,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-26f266ee-25c2-4a5a-890d-598df80103b2",
+  "finish_reason": "stop",
+  "latency_ms": 2457
+}

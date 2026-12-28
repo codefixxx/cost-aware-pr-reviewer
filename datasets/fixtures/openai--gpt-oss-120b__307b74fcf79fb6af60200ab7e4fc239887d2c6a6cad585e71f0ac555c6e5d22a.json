@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"Security issue: generic exception fallback in decode bypasses signature verification.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"django/contrib/sessions/backends/base.py\",\n      \"start_line\": 124,\n      \"end_line\": 124,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"HIGH\",\n      \"category\": \"SECURITY\",\n      \"title\": \"Broad exception handling bypasses signing verification\",\n      \"description\": \"The decode method catches all Exception types and falls back to _legacy_decode, which does not verify the session signature. This allows tampered session data that raises a BadSignature to be accepted via the insecure legacy path.\",\n      \"suggested_fix\": \"Catch only the specific exception that indicates a legacy format (e.g., signing.BadSignature) or add explicit format checks before invoking _legacy_decode.\",\n      \"confidence\": 0.97\n    }\n  ]\n}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-120b",
+  "actual_model": "openai/gpt-oss-120b",
+  "usage": {
+    "input_tokens": 1469,
+    "output_tokens": 889,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-0d0dcdd9-04cf-434f-b625-40914a6e90ce",
+  "finish_reason": "stop",
+  "latency_ms": 2104
+}

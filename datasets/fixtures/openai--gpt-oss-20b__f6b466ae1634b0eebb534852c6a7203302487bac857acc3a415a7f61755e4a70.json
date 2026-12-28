@@ -1,0 +1,16 @@
+{
+  "content": "{\"summary\":\"The patch unintentionally discards existing histogram keyword arguments when density is True, altering histogram behavior.\",\"review_status\":\"COMPLETED\",\"findings\":[{\"file_path\":\"lib/matplotlib/axes/_axes.py\",\"start_line\":6686,\"end_line\":6686,\"line_side\":\"RIGHT\",\"severity\":\"HIGH\",\"category\":\"LOGIC\",\"title\":\"hist_kwargs loses other keyword arguments when density is True\",\"description\":\"The change replaces the existing hist_kwargs dictionary with a new one containing only the density key, thereby discarding any other histogram keyword arguments (e.g., bins, range, weights) that may have been set earlier. This alters the histogram behavior and can lead to incorrect results.\",\"suggested_fix\":\"Restore the original behavior by adding the density key to the existing hist_kwargs dict instead of creating a new dict, e.g., `hist_kwargs['density'] = density`.\",\"confidence\":1.0}]}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-20b",
+  "actual_model": "openai/gpt-oss-20b",
+  "usage": {
+    "input_tokens": 643,
+    "output_tokens": 752,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-7296b8b3-89e9-409b-a56d-3b152c27772f",
+  "finish_reason": "stop",
+  "latency_ms": 1742
+}

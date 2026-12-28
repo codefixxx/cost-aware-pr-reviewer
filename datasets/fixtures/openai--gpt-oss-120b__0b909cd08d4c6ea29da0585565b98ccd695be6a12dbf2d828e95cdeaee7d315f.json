@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"No functional defects introduced by the change to the starting index calculation.\",\n  \"review_status\": \"NO_ISSUES\",\n  \"findings\": []\n}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-120b",
+  "actual_model": "openai/gpt-oss-120b",
+  "usage": {
+    "input_tokens": 983,
+    "output_tokens": 496,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-57fcd48e-4e76-4eae-9487-0f2f1b0b89fb",
+  "finish_reason": "stop",
+  "latency_ms": 1387
+}

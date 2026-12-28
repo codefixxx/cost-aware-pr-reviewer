@@ -1,0 +1,16 @@
+{
+  "content": "{\"summary\":\"Removal of guard for min_lines==0 may cause unnecessary similarity computation and degrade performance.\",\"review_status\":\"COMPLETED\",\"findings\":[{\"file_path\":\"pylint/checkers/similar.py\",\"start_line\":390,\"end_line\":391,\"line_side\":\"LEFT\",\"severity\":\"MEDIUM\",\"category\":\"PERFORMANCE\",\"title\":\"Unnecessary similarity computation when min_lines==0\",\"description\":\"The guard that prevented computing similarities when min_lines==0 was removed, causing the tool to compute similarities even when disabled, potentially degrading performance.\",\"suggested_fix\":\"Restore the guard or add a check to skip computation when min_lines==0.\",\"confidence\":0.9}]}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-20b",
+  "actual_model": "openai/gpt-oss-20b",
+  "usage": {
+    "input_tokens": 654,
+    "output_tokens": 1651,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-0e5c2a18-c644-446e-a54a-49c3062b774c",
+  "finish_reason": "stop",
+  "latency_ms": 3083
+}

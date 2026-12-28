@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"Removal of the handler's `clear` method introduces a potential runtime AttributeError for callers expecting it.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"src/_pytest/logging.py\",\n      \"start_line\": 350,\n      \"end_line\": 352,\n      \"line_side\": \"LEFT\",\n      \"severity\": \"MEDIUM\",\n      \"category\": \"RUNTIME\",\n      \"title\": \"Removed `clear` method may break external callers\",\n      \"description\": \"The `clear` method was deleted from the handler class. Code elsewhere (including plugins or tests) that invokes `handler.clear()` will raise an AttributeError, leading to runtime failures.\",\n      \"suggested_fix\": \"Reintroduce `clear` as a thin wrapper that calls `self.reset()` to preserve backward compatibility.\",\n      \"confidence\": 0.85\n    }\n  ]\n}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-120b",
+  "actual_model": "openai/gpt-oss-120b",
+  "usage": {
+    "input_tokens": 1362,
+    "output_tokens": 1018,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-0a86ce92-b731-4201-ba69-46f37aa599c8",
+  "finish_reason": "stop",
+  "latency_ms": 2503
+}

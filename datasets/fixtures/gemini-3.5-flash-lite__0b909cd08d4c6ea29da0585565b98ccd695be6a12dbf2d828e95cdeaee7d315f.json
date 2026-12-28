@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"The PR modifies the starting index for binary search in OpenNLPSentenceBreakIterator.preceding(), which can cause an ArrayIndexOutOfBoundsException when sentenceStarts.length is 1.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"lucene/analysis/opennlp/src/java/org/apache/lucene/analysis/opennlp/OpenNLPSentenceBreakIterator.java\",\n      \"start_line\": 151,\n      \"end_line\": 151,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"HIGH\",\n      \"category\": \"RUNTIME\",\n      \"title\": \"Potential ArrayIndexOutOfBoundsException with length / 2 calculation\",\n      \"description\": \"Using sentenceStarts.length / 2 instead of (sentenceStarts.length - 1) / 2 sets currentSentence to 1 when sentenceStarts.length is 1, leading to an ArrayIndexOutOfBoundsException inside moveToSentenceAt or when accessing sentenceStarts.\",\n      \"suggested_fix\": \"Restore the original midpoint calculation: currentSentence = (sentenceStarts.length - 1) / 2;\",\n      \"confidence\": 0.95\n    }\n  ]\n}",
+  "provider": "gemini",
+  "requested_model": "gemini-3.5-flash-lite",
+  "actual_model": "gemini-3.5-flash-lite",
+  "usage": {
+    "input_tokens": 1089,
+    "output_tokens": 281,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "mf4xa7PXHKO4g8UPjNWqsAc",
+  "finish_reason": "stop",
+  "latency_ms": 1728
+}

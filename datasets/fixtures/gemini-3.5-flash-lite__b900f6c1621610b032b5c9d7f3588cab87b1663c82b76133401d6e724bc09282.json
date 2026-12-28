@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"The PR removes the fallback assignment of `options.maxBodyLength = Infinity` when `config.maxBodyLength <= -1`, which can leave `options.maxBodyLength` undefined and violate expected request size limits.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"lib/adapters/http.js\",\n      \"start_line\": 279,\n      \"end_line\": 285,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"MEDIUM\",\n      \"category\": \"LOGIC\",\n      \"title\": \"Missing fallback for maxBodyLength when config value is unlimited\",\n      \"description\": \"Removing the `else` block means `options.maxBodyLength` is not set when `config.maxBodyLength <= -1`, which may cause underlying redirect or transport libraries to default to a restrictive size instead of infinity.\",\n      \"suggested_fix\": \"Restore the `else { options.maxBodyLength = Infinity; }` block to ensure unlimited body length is correctly configured.\",\n      \"confidence\": 0.85\n    }\n  ]\n}",
+  "provider": "gemini",
+  "requested_model": "gemini-3.5-flash-lite",
+  "actual_model": "gemini-3.5-flash-lite",
+  "usage": {
+    "input_tokens": 1301,
+    "output_tokens": 261,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "n_4xa6nRCKm-4t4P_rfrsA8",
+  "finish_reason": "stop",
+  "latency_ms": 2000
+}

@@ -1,0 +1,16 @@
+{
+  "content": "{\"summary\":\"The PR introduces an incorrect formatting of the qop parameter in the Digest authentication header, potentially breaking compatibility with servers expecting quoted values.\",\"review_status\":\"COMPLETED\",\"findings\":[{\"file_path\":\"requests/auth.py\",\"start_line\":144,\"end_line\":144,\"line_side\":\"RIGHT\",\"severity\":\"HIGH\",\"category\":\"LOGIC\",\"title\":\"Incorrect qop formatting in Digest authentication header\",\"description\":\"The code removes the required quotes around the qop value, producing a header like `qop=auth` instead of the RFC‑compliant `qop=\\\"auth\\\"`. This may cause servers to reject the authentication header.\",\"suggested_fix\":\"Restore the quotes: `base += ', qop=\\\"auth\\\", nc=%s, cnonce=\\\"%s\\\"' % (ncvalue, cnonce)`\",\"confidence\":1.0}]}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-20b",
+  "actual_model": "openai/gpt-oss-20b",
+  "usage": {
+    "input_tokens": 730,
+    "output_tokens": 940,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-617c287e-d15b-40e2-9392-3e16f254f227",
+  "finish_reason": "stop",
+  "latency_ms": 1992
+}

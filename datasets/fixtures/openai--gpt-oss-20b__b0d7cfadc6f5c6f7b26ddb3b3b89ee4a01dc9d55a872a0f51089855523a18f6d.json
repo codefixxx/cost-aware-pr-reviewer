@@ -1,0 +1,16 @@
+{
+  "content": "{\"summary\":\"Potential regression in parentheses handling for update expressions due to removal of isUpdateExpression check.\",\"review_status\":\"COMPLETED\",\"findings\":[{\"file_path\":\"packages/babel-generator/src/node/parentheses.ts\",\"start_line\":414,\"end_line\":416,\"line_side\":\"RIGHT\",\"severity\":\"MEDIUM\",\"category\":\"LOGIC\",\"title\":\"Missing parentheses handling for update expressions\",\"description\":\"The diff removes the condition that checks for update expressions (e.g., i++ or ++i) when determining if a node is first in context. This can cause generated code to omit necessary parentheses around update expressions in complex expressions, leading to incorrect or ambiguous output.\",\"suggested_fix\":\"Re‑introduce the isUpdateExpression check or adjust the logic to correctly handle update expressions when determining parentheses.\",\"confidence\":0.85}]}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-20b",
+  "actual_model": "openai/gpt-oss-20b",
+  "usage": {
+    "input_tokens": 703,
+    "output_tokens": 451,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-2326bda7-88ed-4694-94c6-e5ebe1b58a45",
+  "finish_reason": "stop",
+  "latency_ms": 1187
+}

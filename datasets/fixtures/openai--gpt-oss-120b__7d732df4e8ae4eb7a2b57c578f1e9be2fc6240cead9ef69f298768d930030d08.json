@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"Potential runtime error due to removal of optional chaining when accessing sourcesContent.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"packages/babel-generator/src/source-map.ts\",\n      \"start_line\": 58,\n      \"end_line\": 58,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"HIGH\",\n      \"category\": \"RUNTIME\",\n      \"title\": \"Unsafe property access after removing optional chaining\",\n      \"description\": \"The code now accesses `this._inputMap.sourcesContent[i]` without checking whether `_inputMap` is null or whether `sourcesContent` is defined, which can throw a TypeError at runtime.\",\n      \"suggested_fix\": \"Restore optional chaining (e.g., `this._inputMap?.sourcesContent?.[i]`) or add explicit null/undefined checks before accessing the array.\",\n      \"confidence\": 0.95\n    }\n  ]\n}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-120b",
+  "actual_model": "openai/gpt-oss-120b",
+  "usage": {
+    "input_tokens": 1029,
+    "output_tokens": 552,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-66bb377f-86b3-489d-acf9-a1a4b0ece1ac",
+  "finish_reason": "stop",
+  "latency_ms": 1534
+}

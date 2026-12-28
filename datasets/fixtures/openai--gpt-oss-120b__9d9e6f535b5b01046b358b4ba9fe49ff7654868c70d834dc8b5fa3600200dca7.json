@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"Potential reliability issue due to changed clear semantics.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"src/_pytest/logging.py\",\n      \"start_line\": 344,\n      \"end_line\": 347,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"MEDIUM\",\n      \"category\": \"RELIABILITY\",\n      \"title\": \"reset() reassigns records list breaking external references\",\n      \"description\": \"The new reset() method replaces self.records with a new list, whereas the original clear() method emptied the existing list in place. If any code holds a reference to the original list, it will not see the cleared state, leading to stale log records being processed.\",\n      \"suggested_fix\": \"Replace `self.records = []` with `self.records.clear()` to preserve the original list object, or retain the clear() method for backward compatibility.\",\n      \"confidence\": 0.92\n    }\n  ]\n}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-120b",
+  "actual_model": "openai/gpt-oss-120b",
+  "usage": {
+    "input_tokens": 816,
+    "output_tokens": 754,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-c1f0683b-95e1-4042-ba9e-56bcbbf8165c",
+  "finish_reason": "stop",
+  "latency_ms": 5144
+}

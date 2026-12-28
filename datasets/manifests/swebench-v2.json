@@ -17,7 +17,8 @@
           "end_line": 284,
           "description": "IntervalBuilder.NO_INTERVALS returns wrong docId when unpositioned"
         }
-      ]
+      ],
+      "files_dir": "files/swe2-001"
     },
     {
       "case_id": "swe2-002",
@@ -35,7 +36,8 @@
           "end_line": 154,
           "description": "ArrayIndexOutOfBoundsException in OpenNLPSentenceBreakIterator "
         }
-      ]
+      ],
+      "files_dir": "files/swe2-002"
     },
     {
       "case_id": "swe2-003",
@@ -53,7 +55,8 @@
           "end_line": 284,
           "description": "Unexpected default `maxBodyLength` enforcement by `follow-redirects`"
         }
-      ]
+      ],
+      "files_dir": "files/swe2-003"
     },
     {
       "case_id": "swe2-004",
@@ -71,7 +74,8 @@
           "end_line": 428,
           "description": "The timeoutErrorMessage property in config not work with Node.js"
         }
-      ]
+      ],
+      "files_dir": "files/swe2-004"
     },
     {
       "case_id": "swe2-005",
@@ -89,7 +93,8 @@
           "end_line": 477,
           "description": "Header content-encoding isn't automatically convert to lower case."
         }
-      ]
+      ],
+      "files_dir": "files/swe2-005"
     },
     {
       "case_id": "swe2-006",
@@ -125,7 +130,8 @@
           "end_line": 419,
           "description": "[Bug]: Function Statements Require a Function Name"
         }
-      ]
+      ],
+      "files_dir": "files/swe2-007"
     },
     {
       "case_id": "swe2-008",
@@ -143,7 +149,8 @@
           "end_line": 64,
           "description": "[Bug]: generating source maps fails due to `sourcesContent` being undefined"
         }
-      ]
+      ],
+      "files_dir": "files/swe2-008"
     },
     {
       "case_id": "swe2-009",
@@ -161,7 +168,8 @@
           "end_line": 1782,
           "description": "QuerySet.none() on combined queries returns all results."
         }
-      ]
+      ],
+      "files_dir": "files/swe2-009"
     },
     {
       "case_id": "swe2-010",
@@ -179,7 +187,8 @@
           "end_line": 126,
           "description": "Session data cannot be decoded during the transition to Django 3.1."
         }
-      ]
+      ],
+      "files_dir": "files/swe2-010"
     },
     {
       "case_id": "swe2-011",
@@ -197,7 +206,8 @@
           "end_line": 184,
           "description": "TemplateView.get_context_data()'s kwargs returns SimpleLazyObjects that causes a crash when filtering."
         }
-      ]
+      ],
+      "files_dir": "files/swe2-011"
     },
     {
       "case_id": "swe2-012",
@@ -215,7 +225,8 @@
           "end_line": 6692,
           "description": "hist() no longer respects range=... when density=True"
         }
-      ]
+      ],
+      "files_dir": "files/swe2-012"
     },
     {
       "case_id": "swe2-013",
@@ -233,7 +244,8 @@
           "end_line": 540,
           "description": "test_huge_range_log is failing..."
         }
-      ]
+      ],
+      "files_dir": "files/swe2-013"
     },
     {
       "case_id": "swe2-014",
@@ -251,7 +263,8 @@
           "end_line": 2162,
           "description": "interactive SpanSelector incorrectly forces axes limits to include 0"
         }
-      ]
+      ],
+      "files_dir": "files/swe2-014"
     },
     {
       "case_id": "swe2-015",
@@ -269,7 +282,8 @@
           "end_line": 195,
           "description": "Require a non-empty name for Blueprints"
         }
-      ]
+      ],
+      "files_dir": "files/swe2-015"
     },
     {
       "case_id": "swe2-016",
@@ -287,7 +301,8 @@
           "end_line": 398,
           "description": "requests.get is ALWAYS sending content length"
         }
-      ]
+      ],
+      "files_dir": "files/swe2-016"
     },
     {
       "case_id": "swe2-017",
@@ -305,7 +320,8 @@
           "end_line": 314,
           "description": "Unicode method names cause UnicodeDecodeError for some requests in Python 2.7.2"
         }
-      ]
+      ],
+      "files_dir": "files/swe2-017"
     },
     {
       "case_id": "swe2-018",
@@ -323,7 +339,8 @@
           "end_line": 150,
           "description": "quote qop options in Digest Auth"
         }
-      ]
+      ],
+      "files_dir": "files/swe2-018"
     },
     {
       "case_id": "swe2-019",
@@ -341,7 +358,8 @@
           "end_line": 224,
           "description": "Variable.__setitem__ coercing types on objects with a values property"
         }
-      ]
+      ],
+      "files_dir": "files/swe2-019"
     },
     {
       "case_id": "swe2-020",
@@ -359,7 +377,8 @@
           "end_line": 514,
           "description": "xr.combine_by_coords raises ValueError if identical coordinates are non-monotonic"
         }
-      ]
+      ],
+      "files_dir": "files/swe2-020"
     },
     {
       "case_id": "swe2-021",
@@ -377,7 +396,8 @@
           "end_line": 3609,
           "description": "Merging dataArray into dataset using dataset method fails"
         }
-      ]
+      ],
+      "files_dir": "files/swe2-021"
     },
     {
       "case_id": "swe2-022",
@@ -413,7 +433,8 @@
           "end_line": 63,
           "description": "Running pylint in Kubernetes Pod with --jobs=0 fails"
         }
-      ]
+      ],
+      "files_dir": "files/swe2-023"
     },
     {
       "case_id": "swe2-024",
@@ -431,7 +452,8 @@
           "end_line": 57,
           "description": "`--recursive=y` ignores `ignore-paths`"
         }
-      ]
+      ],
+      "files_dir": "files/swe2-024"
     },
     {
       "case_id": "swe2-025",
@@ -449,7 +471,8 @@
           "end_line": 446,
           "description": "caplog.get_records and caplog.clear conflict"
         }
-      ]
+      ],
+      "files_dir": "files/swe2-025"
     }
   ]
 }

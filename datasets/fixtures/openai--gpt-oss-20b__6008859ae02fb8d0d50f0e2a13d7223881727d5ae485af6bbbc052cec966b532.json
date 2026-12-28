@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"The diff introduces a syntax error by truncating the ToolLineHandles constructor call, causing a runtime failure.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"lib/matplotlib/widgets.py\",\n      \"start_line\": 2156,\n      \"end_line\": 2156,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"CRITICAL\",\n      \"category\": \"RUNTIME\",\n      \"title\": \"Incomplete ToolLineHandles constructor call\",\n      \"description\": \"The constructor call for ToolLineHandles is truncated, missing the closing parenthesis and subsequent arguments, which will result in a syntax error when the module is imported.\",\n      \"suggested_fix\": \"Replace the line with a complete constructor call, e.g. `self._edge_handles = ToolLineHandles(self.ax, self.extents, direction=self.direction, line_props=props, useblit=self.useblit)`.\",\n      \"confidence\": 1.0\n    }\n  ]\n}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-20b",
+  "actual_model": "openai/gpt-oss-20b",
+  "usage": {
+    "input_tokens": 691,
+    "output_tokens": 1503,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-e55f4d2e-6e0d-4d8c-baeb-d771dd58ffcc",
+  "finish_reason": "stop",
+  "latency_ms": 2466
+}

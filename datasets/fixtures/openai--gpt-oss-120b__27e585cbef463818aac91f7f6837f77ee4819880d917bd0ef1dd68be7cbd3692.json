@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"The new LogNorm handling fails to guard against zero values, which LogNorm cannot accept.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"lib/matplotlib/image.py\",\n      \"start_line\": 533,\n      \"end_line\": 535,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"HIGH\",\n      \"category\": \"RUNTIME\",\n      \"title\": \"Zero vmin not protected for LogNorm\",\n      \"description\": \"The modified code only checks `s_vmin < 0` before adjusting the value for LogNorm. A `s_vmin` of exactly zero is left unchanged, which LogNorm cannot handle and will raise a runtime error or produce invalid output.\",\n      \"suggested_fix\": \"Restore the original condition to also handle zero, e.g., `if isinstance(self.norm, mcolors.LogNorm) and s_vmin <= 0:\\n    s_vmin = np.finfo(scaled_dtype).eps`.\",\n      \"confidence\": 0.98\n    }\n  ]\n}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-120b",
+  "actual_model": "openai/gpt-oss-120b",
+  "usage": {
+    "input_tokens": 1384,
+    "output_tokens": 668,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-ccdfcc86-fb6a-42f5-a76f-8cd5dcb353d7",
+  "finish_reason": "stop",
+  "latency_ms": 1559
+}

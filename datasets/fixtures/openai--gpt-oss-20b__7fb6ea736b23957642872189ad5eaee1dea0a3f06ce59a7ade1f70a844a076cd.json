@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"Removal of path normalization may cause incorrect ignore detection on Windows or with relative paths.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"pylint/lint/expand_modules.py\",\n      \"start_line\": 52,\n      \"end_line\": 52,\n      \"line_side\": \"LEFT\",\n      \"severity\": \"MEDIUM\",\n      \"category\": \"LOGIC\",\n      \"title\": \"Missing path normalization may cause incorrect ignore detection\",\n      \"description\": \"The function _is_ignored_file previously normalized the element path using os.path.normpath before extracting the basename and applying ignore patterns. Removing this step can lead to mismatches on Windows or when element contains relative components, causing files that should be ignored to be processed.\",\n      \"suggested_fix\": \"Re‑add the normalization step or ensure ignore patterns are applied to the raw element.\",\n      \"confidence\": 0.6\n    }\n  ]\n}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-20b",
+  "actual_model": "openai/gpt-oss-20b",
+  "usage": {
+    "input_tokens": 622,
+    "output_tokens": 1279,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-e9a8d210-c255-43cf-bc0f-d2505112a0c8",
+  "finish_reason": "stop",
+  "latency_ms": 2479
+}

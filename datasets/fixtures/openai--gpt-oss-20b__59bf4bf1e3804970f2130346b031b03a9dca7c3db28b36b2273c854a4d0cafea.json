@@ -1,0 +1,16 @@
+{
+  "content": "{\"summary\":\"Removal of fallback for zero CPU may cause runtime errors or incorrect CPU usage.\",\"review_status\":\"COMPLETED\",\"findings\":[{\"file_path\":\"pylint/lint/run.py\",\"start_line\":61,\"end_line\":68,\"line_side\":\"LEFT\",\"severity\":\"HIGH\",\"category\":\"RUNTIME\",\"title\":\"Potential division by zero or zero CPU usage\",\"description\":\"The removed code set avail_cpu to 1 when it was 0, preventing downstream code from encountering a zero CPU count. Without this fallback, avail_cpu may be 0, leading to division by zero or spawning zero worker processes.\",\"suggested_fix\":\"Re‑introduce the fallback logic (e.g., if avail_cpu == 0: avail_cpu = 1) or add a guard where avail_cpu is used.\",\"confidence\":0.95}]}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-20b",
+  "actual_model": "openai/gpt-oss-20b",
+  "usage": {
+    "input_tokens": 681,
+    "output_tokens": 663,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-5e12f7c6-c463-4c04-a73a-365f7eae829e",
+  "finish_reason": "stop",
+  "latency_ms": 1659
+}

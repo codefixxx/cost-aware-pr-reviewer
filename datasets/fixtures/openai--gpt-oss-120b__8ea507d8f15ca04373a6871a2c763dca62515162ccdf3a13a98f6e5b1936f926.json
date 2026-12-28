@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"Overwrites existing `hist_kwargs` dict, discarding previously set histogram parameters.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"lib/matplotlib/axes/_axes.py\",\n      \"start_line\": 6689,\n      \"end_line\": 6689,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"HIGH\",\n      \"category\": \"LOGIC\",\n      \"title\": \"`hist_kwargs` overwritten, losing prior arguments\",\n      \"description\": \"The new assignment `hist_kwargs = dict(density=density)` replaces the previously built `hist_kwargs` dictionary, dropping any earlier keys such as `bins`, `range`, `weights`, etc., which leads to incorrect histogram behavior when those arguments are supplied.\",\n      \"suggested_fix\": \"Replace the assignment with `hist_kwargs['density'] = density` (or merge the new key into the existing dict) to preserve earlier parameters.\",\n      \"confidence\": 0.97\n    }\n  ]\n}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-120b",
+  "actual_model": "openai/gpt-oss-120b",
+  "usage": {
+    "input_tokens": 1685,
+    "output_tokens": 666,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-e6255bfd-b69b-4917-bfda-132ce3b696ed",
+  "finish_reason": "stop",
+  "latency_ms": 1707
+}

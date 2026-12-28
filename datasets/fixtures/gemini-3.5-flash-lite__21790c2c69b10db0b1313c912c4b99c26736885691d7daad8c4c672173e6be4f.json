@@ -1,0 +1,16 @@
+{
+  "content": "```json\n{\n  \"summary\": \"A change to `_setup_edge_handle` passes `self.extents` instead of axis bounds to `ToolLineHandles`, which likely causes a runtime error if `self.extents` is not defined or has an incompatible shape/type.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"lib/matplotlib/widgets.py\",\n      \"start_line\": 2158,\n      \"end_line\": 2158,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"HIGH\",\n      \"category\": \"RUNTIME\",\n      \"title\": \"Use of undefined or incompatible attribute 'self.extents'\",\n      \"description\": \"The code replaces `positions` derived from `self.ax.get_xbound()` / `self.ax.get_ybound()` with `self.extents`. Depending on the widget class containing `_setup_edge_handle`, `self.extents` may not exist or may not be valid positions for `ToolLineHandles`, causing an AttributeError or runtime failure.\",\n      \"suggested_fix\": \"Ensure `self.extents` is defined and has the expected format, or revert to using axis bounds if `self.extents` is incorrect.\",\n      \"confidence\": 0.85\n    }\n  ]\n}\n```",
+  "provider": "gemini",
+  "requested_model": "gemini-3.5-flash-lite",
+  "actual_model": "gemini-3.5-flash-lite",
+  "usage": {
+    "input_tokens": 1574,
+    "output_tokens": 312,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "4v4xa-2LB4rO4t4PpfzEiQs",
+  "finish_reason": "stop",
+  "latency_ms": 2386
+}

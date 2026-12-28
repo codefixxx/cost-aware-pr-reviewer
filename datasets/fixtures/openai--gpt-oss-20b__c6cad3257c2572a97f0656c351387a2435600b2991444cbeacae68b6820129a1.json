@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"Potential off‑by‑one logic error introduced by changing the middle index calculation for even‑length sentenceStarts arrays.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"lucene/analysis/opennlp/src/java/org/apache/lucene/analysis/opennlp/OpenNLPSentenceBreakIterator.java\",\n      \"start_line\": 148,\n      \"end_line\": 148,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"MEDIUM\",\n      \"category\": \"LOGIC\",\n      \"title\": \"Off‑by‑one error in middle index calculation\",\n      \"description\": \"The change from `(sentenceStarts.length - 1) / 2` to `sentenceStarts.length / 2` alters the starting index for even‑length arrays, which may cause the preceding sentence detection to return an incorrect sentence or skip the first sentence in such cases.\",\n      \"suggested_fix\": \"Revert to the original calculation or adjust the binary search logic to handle the new starting index correctly.\",\n      \"confidence\": 0.9\n    }\n  ]\n}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-20b",
+  "actual_model": "openai/gpt-oss-20b",
+  "usage": {
+    "input_tokens": 679,
+    "output_tokens": 1418,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-40ee93da-e0dc-4f47-8c6d-206d5da882ca",
+  "finish_reason": "stop",
+  "latency_ms": 2370
+}

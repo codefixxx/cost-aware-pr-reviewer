@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"docID() now always returns NO_MORE_DOCS, violating DocIdSetIterator contract and causing incorrect iteration behavior.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"lucene/queries/src/java/org/apache/lucene/queries/intervals/IntervalBuilder.java\",\n      \"start_line\": 267,\n      \"end_line\": 277,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"HIGH\",\n      \"category\": \"LOGIC\",\n      \"title\": \"Incorrect docID() implementation\",\n      \"description\": \"The overridden docID() method now returns NO_MORE_DOCS unconditionally. According to DocIdSetIterator semantics it must return -1 before iteration starts and NO_MORE_DOCS only after nextDoc/advance have been called. This break can cause search components to misinterpret iterator state.\",\n      \"suggested_fix\": \"Reintroduce a state flag (e.g., boolean started) and have docID() return -1 when not started and NO_MORE_DOCS after nextDoc/advance set the flag. Example:\\n```java\\nprivate boolean started = false;\\n@Override\\npublic int docID() {\\n  return started ? NO_MORE_DOCS : -1;\\n}\\n@Override\\npublic int nextDoc() {\\n  started = true;\\n  return NO_MORE_DOCS;\\n}\\n@Override\\npublic int advance(int target) {\\n  started = true;\\n  return NO_MORE_DOCS;\\n}\\n```\",\n      \"confidence\": 0.97\n    }\n  ]\n}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-120b",
+  "actual_model": "openai/gpt-oss-120b",
+  "usage": {
+    "input_tokens": 831,
+    "output_tokens": 838,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-26bb36d3-e360-4ae6-b752-ed041b1b5d01",
+  "finish_reason": "stop",
+  "latency_ms": 2161
+}

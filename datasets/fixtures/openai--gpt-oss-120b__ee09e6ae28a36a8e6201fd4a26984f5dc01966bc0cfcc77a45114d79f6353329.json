@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"Removal of the `lazy` import likely introduces a NameError where `lazy` is still used elsewhere in the module.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"django/views/generic/base.py\",\n      \"start_line\": 12,\n      \"end_line\": 13,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"HIGH\",\n      \"category\": \"RUNTIME\",\n      \"title\": \"Missing import for `lazy` after refactor\",\n      \"description\": \"The diff deletes the `lazy` import but other parts of `base.py` still reference `lazy`. This will raise a NameError at import time, breaking the view system.\",\n      \"suggested_fix\": \"Re‑add `from django.utils.functional import lazy` or replace all remaining `lazy` usages with an appropriate alternative such as `SimpleLazyObject`.\",\n      \"confidence\": 0.94\n    }\n  ]\n}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-120b",
+  "actual_model": "openai/gpt-oss-120b",
+  "usage": {
+    "input_tokens": 1362,
+    "output_tokens": 1380,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-bdac1b51-992c-43c5-9934-e4c2539d6174",
+  "finish_reason": "stop",
+  "latency_ms": 2933
+}

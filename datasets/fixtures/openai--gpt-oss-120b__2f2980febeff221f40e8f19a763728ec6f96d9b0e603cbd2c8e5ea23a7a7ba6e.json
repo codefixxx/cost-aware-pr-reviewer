@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"Regression: custom timeout error messages are no longer respected.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"lib/adapters/http.js\",\n      \"start_line\": 424,\n      \"end_line\": 428,\n      \"line_side\": \"LEFT\",\n      \"severity\": \"MEDIUM\",\n      \"category\": \"LOGIC\",\n      \"title\": \"Removed support for config.timeoutErrorMessage\",\n      \"description\": \"The patch deletes the logic that builds a timeout error message from `config.timeout` and overrides it with `config.timeoutErrorMessage`. This breaks the documented ability to customize timeout error messages and may cause tests or user code that relies on this feature to fail.\",\n      \"suggested_fix\": \"Re‑introduce the `timeoutErrorMessage` variable and the conditional that replaces it with `config.timeoutErrorMessage` when provided, then pass `timeoutErrorMessage` to the `AxiosError` constructor.\",\n      \"confidence\": 0.97\n    }\n  ]\n}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-120b",
+  "actual_model": "openai/gpt-oss-120b",
+  "usage": {
+    "input_tokens": 1353,
+    "output_tokens": 809,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-c7ee659f-7386-4fcd-a71d-a5d90e8fed49",
+  "finish_reason": "stop",
+  "latency_ms": 2104
+}

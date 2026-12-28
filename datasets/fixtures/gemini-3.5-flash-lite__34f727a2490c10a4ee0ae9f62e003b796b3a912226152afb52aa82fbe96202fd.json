@@ -1,0 +1,16 @@
+{
+  "content": "```json\n{\n  \"summary\": \"The PR removes code handling combined queries during cloning and setting a query as empty, which breaks queryset combination features like union/intersection/difference.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"django/db/models/sql/query.py\",\n      \"start_line\": 308,\n      \"end_line\": 308,\n      \"line_side\": \"LEFT\",\n      \"severity\": \"HIGH\",\n      \"category\": \"LOGIC\",\n      \"title\": \"Removal of combined_queries cloning breaks query set combinations\",\n      \"description\": \"Removing the cloning of `combined_queries` causes cloned combined queries (such as unions) to share underlying query references, leading to state corruption and incorrect SQL generation.\",\n      \"suggested_fix\": \"Restore the line: obj.combined_queries = tuple(query.clone() for query in self.combined_queries)\",\n      \"confidence\": 0.95\n    },\n    {\n      \"file_path\": \"django/db/models/sql/query.py\",\n      \"start_line\": 1780,\n      \"end_line\": 1782,\n      \"line_side\": \"LEFT\",\n      \"severity\": \"MEDIUM\",\n      \"category\": \"LOGIC\",\n      \"title\": \"Removal of set_empty handling for combined queries\",\n      \"description\": \"Removing the loop that sets combined queries to empty when `set_empty()` is called means combined query parts will not be correctly invalidated or emptied.\",\n      \"suggested_fix\": \"Restore the loop to propagate `set_empty()` to all combined queries.\",\n      \"confidence\": 0.9\n    }\n  ]\n}\n```",
+  "provider": "gemini",
+  "requested_model": "gemini-3.5-flash-lite",
+  "actual_model": "gemini-3.5-flash-lite",
+  "usage": {
+    "input_tokens": 2035,
+    "output_tokens": 402,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "v_4xa-n1GuqjqfkPnqW_yAE",
+  "finish_reason": "stop",
+  "latency_ms": 5188
+}

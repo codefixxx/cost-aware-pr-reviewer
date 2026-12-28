@@ -131,8 +131,10 @@ python -m app.evaluation.cli run --experiment routed --mode EVALUATION
 | Provider / Strategy | Completed / Failed | Precision | Strict Recall | Line-Match Recall | F1 Score | Output Tokens | Latency (p50 / p95) |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Gemini `gemini-3.5-flash-lite` (small) | 25 / 0 | 85.71% | 54.55% | 80.00% | 66.67% | 5,842 | 2.6s / 3.9s |
-| Groq `gpt-oss-120b` (large) | 23 / 2 | 87.50% | 66.67% | 72.00% | 75.68% | 14,691 | 2.0s / 16.2s |
-| **Hybrid `routed` (`flash-lite` + `120b`)** | **25 / 0** | **87.50%** | 58.33% | **80.00%** | 70.00% | 7,843 | — *(replay)* |
+| Groq `gpt-oss-120b` (large, diff-only) | 25 / 0 | 87.50% | 73.68% | 80.00% | 80.00% | 15,962 | 2.0s / 14.9s |
+| **Hybrid `routed` (`flash-lite` + `120b`, diff-only)** | **25 / 0** | **87.50%** | 58.33% | **80.00%** | 70.00% | 7,843 | — *(replay)* |
+| **Hybrid `routed` + Context + 2-Pass Consensus** | **25 / 0** | **90.00%** | 69.23% | **84.00%** | **78.26%** | 8,095 | 2.3s / 5.4s |
+| **Groq `gpt-oss-120b` + Context + 2-Pass Consensus** | **25 / 0** | **100.00%** | **73.33%** | **84.00%** | **84.62%** | 20,213 | 5.3s / 19.0s |
 
 *(Hybrid mode is configured via `SMALL_PROVIDER=gemini`, `LARGE_PROVIDER=groq`, and `MODELS_CONFIG_PATH=configs/models.hybrid.yaml`.)*
 

@@ -1,0 +1,16 @@
+{
+  "content": "{\"summary\":\"Removal of cloning and clearing logic for combined queries introduces shared state and incorrect emptiness handling.\",\"review_status\":\"COMPLETED\",\"findings\":[{\"file_path\":\"django/db/models/sql/query.py\",\"start_line\":305,\"end_line\":305,\"line_side\":\"LEFT\",\"severity\":\"HIGH\",\"category\":\"LOGIC\",\"title\":\"Combined queries not cloned during Query.clone\",\"description\":\"The clone() method no longer creates independent copies of combined subqueries, causing shared mutable state between the original and cloned Query objects. This can lead to unintended side effects when either instance is modified.\",\"suggested_fix\":\"Re‑enable cloning of combined queries: obj.combined_queries = tuple(query.clone() for query in self.combined_queries).\",\"confidence\":1.0},{\"file_path\":\"django/db/models/sql/query.py\",\"start_line\":1778,\"end_line\":1779,\"line_side\":\"LEFT\",\"severity\":\"HIGH\",\"category\":\"LOGIC\",\"title\":\"Combined queries not cleared in Query.set_empty\",\"description\":\"The set_empty() method no longer clears combined subqueries, so combined queries retain their previous state. This can cause is_empty() to return incorrect results and lead to logic errors in query processing.\",\"suggested_fix\":\"Restore the loop that clears combined queries: for query in self.combined_queries: query.set_empty().\",\"confidence\":1.0}]}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-20b",
+  "actual_model": "openai/gpt-oss-20b",
+  "usage": {
+    "input_tokens": 733,
+    "output_tokens": 700,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-435a29ac-f5c4-455d-94e7-91bbf4e35c97",
+  "finish_reason": "stop",
+  "latency_ms": 1469
+}

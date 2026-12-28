@@ -1,0 +1,16 @@
+{
+  "content": "{\"summary\":\"Case-sensitive handling of the Content-Encoding header may cause compressed responses to be ignored.\",\"review_status\":\"COMPLETED\",\"findings\":[{\"file_path\":\"lib/adapters/http.js\",\"start_line\":471,\"end_line\":471,\"line_side\":\"RIGHT\",\"severity\":\"HIGH\",\"category\":\"LOGIC\",\"title\":\"Case-sensitive content-encoding handling\",\"description\":\"The switch statement now uses the raw header value without converting it to lowercase, so headers such as 'GZIP' or 'Gzip' will not match the 'gzip'/'x-gzip' cases, causing compressed responses to be left undecoded.\",\"suggested_fix\":\"Revert to the original logic or explicitly normalize the header value, e.g., switch ((res.headers['content-encoding'] || '').toLowerCase()),\",\"confidence\":1.0}]}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-20b",
+  "actual_model": "openai/gpt-oss-20b",
+  "usage": {
+    "input_tokens": 634,
+    "output_tokens": 797,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-ae7fd8ea-04f7-477b-bb1a-96433a3e1d15",
+  "finish_reason": "stop",
+  "latency_ms": 1666
+}
