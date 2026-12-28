@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"The change removes required quotes around the qop value in the Digest authentication header, producing a non‑conformant Authorization header.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"requests/auth.py\",\n      \"start_line\": 144,\n      \"end_line\": 144,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"MEDIUM\",\n      \"category\": \"LOGIC\",\n      \"title\": \"Incorrect qop formatting in Digest auth header\",\n      \"description\": \"The modification changes `qop=\\\"auth\\\"` to `qop=auth`. According to the HTTP Digest specification the qop value must be quoted. The unquoted token creates a malformed Authorization header, causing authentication failures with compliant servers.\",\n      \"suggested_fix\": \"Revert to the original formatting: `base += ', qop=\\\"auth\\\", nc=%s, cnonce=\\\"%s\\\"' % (ncvalue, cnonce)`\",\n      \"confidence\": 0.95\n    }\n  ]\n}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-120b",
+  "actual_model": "openai/gpt-oss-120b",
+  "usage": {
+    "input_tokens": 1383,
+    "output_tokens": 615,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-90238dd3-1185-4213-b042-134976b75231",
+  "finish_reason": "stop",
+  "latency_ms": 1702
+}

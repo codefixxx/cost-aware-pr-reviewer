@@ -1,0 +1,16 @@
+{
+  "content": "{\"summary\":\"Removal of mandatory name check for Flask blueprints introduces potential runtime errors and ambiguous routing.\",\"review_status\":\"COMPLETED\",\"findings\":[{\"file_path\":\"src/flask/blueprints.py\",\"start_line\":193,\"end_line\":195,\"line_side\":\"LEFT\",\"severity\":\"HIGH\",\"category\":\"LOGIC\",\"title\":\"Empty blueprint name allowed\",\"description\":\"The constructor no longer validates that the blueprint name is non-empty, which can lead to ambiguous route names, registration failures, or security issues when an empty name is used.\",\"suggested_fix\":\"Re‑insert the check: if not name: raise ValueError(\\\"'name' may not be empty.\\\")\",\"confidence\":1.0}]}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-20b",
+  "actual_model": "openai/gpt-oss-20b",
+  "usage": {
+    "input_tokens": 616,
+    "output_tokens": 1092,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-6d54c684-348e-4c54-acb2-70ec1460ff70",
+  "finish_reason": "stop",
+  "latency_ms": 1615
+}

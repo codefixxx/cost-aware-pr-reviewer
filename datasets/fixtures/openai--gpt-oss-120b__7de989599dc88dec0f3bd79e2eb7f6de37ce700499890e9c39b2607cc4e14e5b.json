@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"Removed path normalization may cause ignored files to be incorrectly processed.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"pylint/lint/expand_modules.py\",\n      \"start_line\": 52,\n      \"end_line\": 52,\n      \"line_side\": \"LEFT\",\n      \"severity\": \"MEDIUM\",\n      \"category\": \"LOGIC\",\n      \"title\": \"Missing path normalization in _is_ignored_file\",\n      \"description\": \"The function no longer normalizes the 'element' path before extracting its basename, so relative components (e.g., './', '../') can prevent matches against ignore lists that contain normalized paths, leading to ignored files being processed.\",\n      \"suggested_fix\": \"Re‑introduce the normalization, e.g., `element = os.path.normpath(element)` before calling `os.path.basename(element)`.\",\n      \"confidence\": 0.97\n    }\n  ]\n}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-120b",
+  "actual_model": "openai/gpt-oss-120b",
+  "usage": {
+    "input_tokens": 1109,
+    "output_tokens": 572,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-3431e725-8a1b-43fb-ac25-30303b087f5e",
+  "finish_reason": "stop",
+  "latency_ms": 1674
+}

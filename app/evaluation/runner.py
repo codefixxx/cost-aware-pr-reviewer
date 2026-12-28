@@ -11,6 +11,7 @@ from app.core.config import (
     RoutingConfig,
     RoutingThresholds,
 )
+from app.diff.context import extract_caller_contexts, extract_modified_symbols
 from app.diff.parser import parse_unified_diff
 from app.domain.models import LLMResponse, ReviewStatus
 from app.evaluation.manifest import BenchmarkManifest
@@ -152,6 +153,8 @@ async def run_evaluation(
     max_new_calls: int | None = None,
     fixtures_dir: Path | None = None,
     line_tolerance: int = 5,
+    use_context: bool = False,
+    enable_large_consensus: bool = False,
 ) -> EvaluationRunResult:
     """Execute a benchmark experiment across all manifest cases."""
     active_routing = _experiment_routing_config(experiment, routing_cfg)
@@ -166,6 +169,7 @@ async def run_evaluation(
         models_cfg=models_cfg,
         routing_cfg=active_routing,
         pricing_cfg=pricing_cfg,
+        enable_large_consensus=enable_large_consensus,
     )
 
     records: list[CaseRunRecord] = []
@@ -186,8 +190,45 @@ async def run_evaluation(
 
         # Ensure fixture key matches system+user prompt deterministically
         _ = build_system_prompt(), build_user_prompt
+        file_contents: dict[str, str] | None = None
+        caller_contexts: list[str] | None = None
+        repo_rules: str | None = None
+        if use_context:
+            if case.files_dir:
+                case_files_root = base_dir / case.files_dir
+                if case_files_root.is_dir():
+                    loaded: dict[str, str] = {}
+                    for fp in sorted(case_files_root.rglob("*")):
+                        if fp.is_file():
+                            rel = fp.relative_to(case_files_root).as_posix()
+                            loaded[rel] = fp.read_text(encoding="utf-8", errors="replace")
+                    if loaded:
+                        changed_paths = {f.path for f in pr_diff.files}
+                        file_contents = {
+                            k: v for k, v in loaded.items() if k in changed_paths
+                        } or loaded
+                        modified_symbols = extract_modified_symbols(diff_text)
+                        if modified_symbols:
+                            caller_contexts = (
+                                extract_caller_contexts(
+                                    modified_symbols,
+                                    loaded,
+                                    excluded_paths=changed_paths,
+                                )
+                                or None
+                            )
+            if case.rules_file:
+                rules_path = base_dir / case.rules_file
+                if rules_path.is_file():
+                    repo_rules = rules_path.read_text(encoding="utf-8", errors="replace")
+
         calls_before = recorder.new_calls if recorder is not None else 0
-        result: ReviewExecutionResult = await orchestrator.review_pr(pr_diff)
+        result: ReviewExecutionResult = await orchestrator.review_pr(
+            pr_diff,
+            repo_rules=repo_rules,
+            file_contents=file_contents,
+            caller_contexts=caller_contexts,
+        )
 
         all_findings = result.valid_findings + [u.finding for u in result.unanchored_findings]
         matches = match_findings_to_ground_truth(

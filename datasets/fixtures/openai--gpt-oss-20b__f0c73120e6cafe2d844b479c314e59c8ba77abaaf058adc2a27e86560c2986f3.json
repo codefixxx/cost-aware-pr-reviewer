@@ -1,0 +1,16 @@
+{
+  "content": "{\"summary\":\"Removal of DataArray-to-Dataset conversion in Dataset.merge may cause runtime errors when merging DataArray objects.\",\"review_status\":\"COMPLETED\",\"findings\":[{\"file_path\":\"xarray/core/dataset.py\",\"start_line\":3604,\"end_line\":3604,\"line_side\":\"LEFT\",\"severity\":\"HIGH\",\"category\":\"RUNTIME\",\"title\":\"merge no longer accepts DataArray input\",\"description\":\"The merge method previously converted a DataArray argument to a Dataset via `other.to_dataset()`. Removing this conversion means that calling merge with a DataArray will raise a TypeError or unexpected behavior, breaking compatibility with existing code that expects merge to handle DataArray inputs.\",\"suggested_fix\":\"Re‑introduce the conversion logic: `other = other.to_dataset() if isinstance(other, xr.DataArray) else other` or add an explicit check for DataArray before proceeding.\",\"confidence\":1.0}]}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-20b",
+  "actual_model": "openai/gpt-oss-20b",
+  "usage": {
+    "input_tokens": 619,
+    "output_tokens": 592,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-a79894af-95bb-4bd3-b65e-3ab6538e0ff9",
+  "finish_reason": "stop",
+  "latency_ms": 1517
+}

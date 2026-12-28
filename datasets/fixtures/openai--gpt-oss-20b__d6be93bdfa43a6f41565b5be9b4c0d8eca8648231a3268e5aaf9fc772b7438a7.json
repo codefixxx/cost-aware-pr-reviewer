@@ -1,0 +1,16 @@
+{
+  "content": "",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-20b",
+  "actual_model": "openai/gpt-oss-20b",
+  "usage": {
+    "input_tokens": 729,
+    "output_tokens": 1800,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-d0cb667c-804f-48e7-a609-f96c1e7b485c",
+  "finish_reason": "length",
+  "latency_ms": 2842
+}

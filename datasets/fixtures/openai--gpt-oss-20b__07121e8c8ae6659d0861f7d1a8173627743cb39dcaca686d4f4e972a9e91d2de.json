@@ -1,0 +1,16 @@
+{
+  "content": "{\"summary\":\"Potential runtime error due to removal of builtin_str conversion in request method.\",\"review_status\":\"COMPLETED\",\"findings\":[{\"file_path\":\"requests/sessions.py\",\"start_line\":312,\"end_line\":313,\"line_side\":\"LEFT\",\"severity\":\"HIGH\",\"category\":\"RUNTIME\",\"title\":\"Missing string conversion of HTTP method\",\"description\":\"The request method no longer converts the method argument to a string before calling .upper(), which can raise AttributeError if a non-string is passed.\",\"suggested_fix\":\"Re‑add builtin_str conversion or validate that method is a string before calling .upper().\",\"confidence\":0.9}]}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-20b",
+  "actual_model": "openai/gpt-oss-20b",
+  "usage": {
+    "input_tokens": 734,
+    "output_tokens": 960,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-17be5d1c-aa6e-40af-83d8-bfbbaf9a37f2",
+  "finish_reason": "stop",
+  "latency_ms": 2006
+}

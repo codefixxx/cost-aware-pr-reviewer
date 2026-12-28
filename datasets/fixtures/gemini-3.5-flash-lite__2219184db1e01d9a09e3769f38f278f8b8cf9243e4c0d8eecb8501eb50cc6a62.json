@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"Removing the zero-check fallback causes `_query_cpu` to return `0` when fractional CPUs are allocated, which will break subsequent multiprocessing pool initialization.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"pylint/lint/run.py\",\n      \"start_line\": 58,\n      \"end_line\": 64,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"HIGH\",\n      \"category\": \"RUNTIME\",\n      \"title\": \"Division by zero or zero CPU count returned for fractional cgroup limits\",\n      \"description\": \"If `avail_cpu` calculates to `0` (e.g., when quota is less than period in cgroups), returning `0` can cause downstream multiprocessing pool creation to fail or raise errors due to invalid process counts.\",\n      \"suggested_fix\": \"Restore the check: `if avail_cpu == 0: avail_cpu = 1`\",\n      \"confidence\": 0.95\n    }\n  ]\n}",
+  "provider": "gemini",
+  "requested_model": "gemini-3.5-flash-lite",
+  "actual_model": "gemini-3.5-flash-lite",
+  "usage": {
+    "input_tokens": 1706,
+    "output_tokens": 246,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "E_8xa8ajFJrdg8UPjunI4Ag",
+  "finish_reason": "stop",
+  "latency_ms": 1827
+}

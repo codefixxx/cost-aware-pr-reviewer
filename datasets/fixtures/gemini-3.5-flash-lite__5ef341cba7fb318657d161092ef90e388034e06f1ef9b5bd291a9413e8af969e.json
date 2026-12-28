@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"The PR removes the initial unpositioned state (-1 docID) from an IntervalIterator and always returns NO_MORE_DOCS, which violates the contract of Lucene's DocIdSetIterator.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"lucene/queries/src/java/org/apache/lucene/queries/intervals/IntervalBuilder.java\",\n      \"start_line\": 269,\n      \"end_line\": 272,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"HIGH\",\n      \"category\": \"RUNTIME\",\n      \"title\": \"IntervalIterator initialized directly to NO_MORE_DOCS\",\n      \"description\": \"Lucene iterators must start unpositioned (typically returning -1 for docID() before nextDoc() or advance() is called). Returning NO_MORE_DOCS immediately breaks consumers that expect an initial unpositioned state.\",\n      \"suggested_fix\": \"Restore the exhausted boolean flag and return -1 when docID() is called prior to iteration.\",\n      \"confidence\": 0.95\n    }\n  ]\n}",
+  "provider": "gemini",
+  "requested_model": "gemini-3.5-flash-lite",
+  "actual_model": "gemini-3.5-flash-lite",
+  "usage": {
+    "input_tokens": 899,
+    "output_tokens": 263,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "kv4xa43lNqTm694P17zD8Q4",
+  "finish_reason": "stop",
+  "latency_ms": 3150
+}

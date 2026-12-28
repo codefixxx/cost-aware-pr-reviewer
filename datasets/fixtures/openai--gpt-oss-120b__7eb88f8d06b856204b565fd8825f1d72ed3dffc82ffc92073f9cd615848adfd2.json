@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"The change makes content-encoding handling case‑sensitive, breaking support for valid uppercase header values.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"lib/adapters/http.js\",\n      \"start_line\": 471,\n      \"end_line\": 471,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"MEDIUM\",\n      \"category\": \"LOGIC\",\n      \"title\": \"Case‑sensitive content‑encoding check\",\n      \"description\": \"Switching on `res.headers['content-encoding']` without normalising the value makes the comparison case‑sensitive. HTTP header values are case‑insensitive, so values like 'GZIP' will not match the 'gzip' case, causing the response to remain compressed and potentially break downstream processing.\",\n      \"suggested_fix\": \"Restore case‑insensitive handling, e.g., `switch ((res.headers['content-encoding'] || '').toLowerCase()) {`.\",\n      \"confidence\": 0.97\n    }\n  ]\n}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-120b",
+  "actual_model": "openai/gpt-oss-120b",
+  "usage": {
+    "input_tokens": 987,
+    "output_tokens": 562,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-b71183d6-be95-4e17-b2e1-51a9bfb747cc",
+  "finish_reason": "stop",
+  "latency_ms": 1741
+}

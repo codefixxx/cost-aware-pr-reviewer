@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"Removed fallback that forced at least one CPU when detected count is zero, potentially causing downstream logic errors.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"pylint/lint/run.py\",\n      \"start_line\": 61,\n      \"end_line\": 66,\n      \"line_side\": \"LEFT\",\n      \"severity\": \"MEDIUM\",\n      \"category\": \"LOGIC\",\n      \"title\": \"Fallback for zero CPU count removed\",\n      \"description\": \"The deleted block set `avail_cpu` to 1 when the calculated value was 0 (e.g., in Kubernetes pods with fractional CPU). Without this, `_query_cpu` can return 0, which may break code that assumes at least one CPU (e.g., multiprocessing pool size) and can lead to runtime errors.\",\n      \"suggested_fix\": \"Re‑introduce the zero‑CPU fallback (e.g., `if avail_cpu == 0: avail_cpu = 1`) or ensure callers correctly handle a zero value.\",\n      \"confidence\": 0.92\n    }\n  ]\n}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-120b",
+  "actual_model": "openai/gpt-oss-120b",
+  "usage": {
+    "input_tokens": 1461,
+    "output_tokens": 975,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-39d6e97b-cc91-4d2f-adbe-c67f359081a3",
+  "finish_reason": "stop",
+  "latency_ms": 2282
+}

@@ -26,6 +26,8 @@ class BenchmarkCase(BaseModel):
     contains_bug: bool
     language: str = Field(default="Python", min_length=1)
     source_repo: str | None = None
+    files_dir: str | None = None
+    rules_file: str | None = None
     expected_bugs: list[ExpectedBug] = Field(default_factory=list)
 
 

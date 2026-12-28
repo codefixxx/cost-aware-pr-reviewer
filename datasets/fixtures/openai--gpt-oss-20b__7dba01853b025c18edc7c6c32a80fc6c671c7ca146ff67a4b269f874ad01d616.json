@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"The PR introduces an unintended Content-Length header for GET/HEAD requests, altering HTTP semantics.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"requests/models.py\",\n      \"start_line\": 387,\n      \"end_line\": 387,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"HIGH\",\n      \"category\": \"LOGIC\",\n      \"title\": \"Unintended Content-Length header for GET/HEAD requests\",\n      \"description\": \"The change unconditionally sets `Content-Length` to '0' at the start of `prepare_content_length`, causing GET and HEAD requests to include a Content-Length header even when no body is present. This violates HTTP semantics and may lead to server misinterpretation or errors.\",\n      \"suggested_fix\": \"Remove the unconditional header assignment and restore the original logic: only set `Content-Length` to '0' when `body` is None and the method is not GET or HEAD.\",\n      \"confidence\": 1.0\n    }\n  ]\n}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-20b",
+  "actual_model": "openai/gpt-oss-20b",
+  "usage": {
+    "input_tokens": 702,
+    "output_tokens": 1218,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-e95d1c06-2310-4b85-8f00-40c829dc0c9d",
+  "finish_reason": "stop",
+  "latency_ms": 2161
+}

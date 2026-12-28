@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"The PR removes the import and usage of `isUpdateExpression` for checking `isFirstInContext`, which may affect correct parenthesis generation for postfix update expressions.\",\n  \"review_status\": \"NO_ISSUES\",\n  \"findings\": []\n}",
+  "provider": "gemini",
+  "requested_model": "gemini-3.5-flash-lite",
+  "actual_model": "gemini-3.5-flash-lite",
+  "usage": {
+    "input_tokens": 918,
+    "output_tokens": 60,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "sf4xa6H8PPXFg8UPkezAsAw",
+  "finish_reason": "stop",
+  "latency_ms": 3577
+}

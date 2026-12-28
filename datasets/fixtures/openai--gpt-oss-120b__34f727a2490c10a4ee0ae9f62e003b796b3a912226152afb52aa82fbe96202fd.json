@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"Removed handling of combined_queries breaks query cloning and emptying, leading to shared mutable state and incorrect query results.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"django/db/models/sql/query.py\",\n      \"start_line\": 311,\n      \"end_line\": 311,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"HIGH\",\n      \"category\": \"LOGIC\",\n      \"title\": \"Combined queries not cloned in Query.clone()\",\n      \"description\": \"The removal of `obj.combined_queries = tuple(query.clone() for query in self.combined_queries)` means cloned Query objects share the original combined_queries list. Mutating one query can affect others, causing incorrect SQL generation and data leakage between queries.\",\n      \"suggested_fix\": \"Re‑introduce deep cloning of combined_queries, e.g., `obj.combined_queries = tuple(q.clone() for q in self.combined_queries)`.\",\n      \"confidence\": 0.97\n    },\n    {\n      \"file_path\": \"django/db/models/sql/query.py\",\n      \"start_line\": 1779,\n      \"end_line\": 1780,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"HIGH\",\n      \"category\": \"LOGIC\",\n      \"title\": \"Combined queries not emptied in Query.set_empty()\",\n      \"description\": \"Removing the loop that calls `query.set_empty()` on each combined query leaves those sub‑queries in their previous state. Subsequent operations may treat them as non‑empty, producing wrong results or unexpected SQL clauses.\",\n      \"suggested_fix\": \"Restore the loop to propagate the empty state: `for query in self.combined_queries: query.set_empty()`.\",\n      \"confidence\": 0.95\n    }\n  ]\n}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-120b",
+  "actual_model": "openai/gpt-oss-120b",
+  "usage": {
+    "input_tokens": 1695,
+    "output_tokens": 750,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-d442146f-67f7-4ca1-800a-fae3160996ec",
+  "finish_reason": "stop",
+  "latency_ms": 1847
+}

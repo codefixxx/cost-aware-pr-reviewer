@@ -1,0 +1,16 @@
+{
+  "content": "```json\n{\n  \"summary\": \"The PR removes support for custom timeout error messages and hardcodes the timeout string, reducing flexibility.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"lib/adapters/http.js\",\n      \"start_line\": 427,\n      \"end_line\": 427,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"MEDIUM\",\n      \"category\": \"LOGIC\",\n      \"title\": \"Removal of custom timeout error message configuration\",\n      \"description\": \"Removing the check for `config.timeoutErrorMessage` prevents users from specifying custom timeout error messages via the request configuration, breaking backwards compatibility.\",\n      \"suggested_fix\": \"Restore the logic that checks for `config.timeoutErrorMessage` and falls back to the default message.\",\n      \"confidence\": 0.95\n    }\n  ]\n}\n```",
+  "provider": "gemini",
+  "requested_model": "gemini-3.5-flash-lite",
+  "actual_model": "gemini-3.5-flash-lite",
+  "usage": {
+    "input_tokens": 1579,
+    "output_tokens": 212,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "p_4xa9LbHN23g8UPn8eukQ8",
+  "finish_reason": "stop",
+  "latency_ms": 1274
+}

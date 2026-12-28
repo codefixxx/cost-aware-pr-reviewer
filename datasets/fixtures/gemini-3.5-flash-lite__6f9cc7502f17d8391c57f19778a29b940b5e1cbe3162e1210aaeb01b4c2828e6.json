@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"The PR removes `LogCaptureHandler.clear()` and changes `caplog.clear()` to call `self.handler.reset()`, but `reset()` already exists and does the same thing, making the `clear` method removal safe.\",\n  \"review_status\": \"NO_ISSUES\",\n  \"findings\": []\n}",
+  "provider": "gemini",
+  "requested_model": "gemini-3.5-flash-lite",
+  "actual_model": "gemini-3.5-flash-lite",
+  "usage": {
+    "input_tokens": 1613,
+    "output_tokens": 77,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "H_8xa42MAdjB4t4Pp62YyQg",
+  "finish_reason": "stop",
+  "latency_ms": 2159
+}

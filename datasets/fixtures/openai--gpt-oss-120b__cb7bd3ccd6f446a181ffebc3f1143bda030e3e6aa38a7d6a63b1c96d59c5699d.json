@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"Removed builtin_str import and conversion causing potential NameError and runtime errors when non‑string methods are passed.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"requests/sessions.py\",\n      \"start_line\": 13,\n      \"end_line\": 13,\n      \"line_side\": \"LEFT\",\n      \"severity\": \"HIGH\",\n      \"category\": \"RUNTIME\",\n      \"title\": \"Missing builtin_str import\",\n      \"description\": \"The import of `builtin_str` from .compat was removed, but the symbol may still be used elsewhere in the module, leading to a NameError at runtime.\",\n      \"suggested_fix\": \"Re‑add `builtin_str` to the import list or replace its usage with the built‑in `str`.\",\n      \"confidence\": 0.97\n    },\n    {\n      \"file_path\": \"requests/sessions.py\",\n      \"start_line\": 311,\n      \"end_line\": 313,\n      \"line_side\": \"LEFT\",\n      \"severity\": \"HIGH\",\n      \"category\": \"RUNTIME\",\n      \"title\": \"Method not coerced to string\",\n      \"description\": \"The conversion `method = builtin_str(method)` was removed; if `method` is not already a string (e.g., bytes or None), calling `method.upper()` will raise an AttributeError, breaking the request flow.\",\n      \"suggested_fix\": \"Restore the conversion, e.g., `method = str(method)` before calling `method.upper()`.\",\n      \"confidence\": 0.96\n    }\n  ]\n}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-120b",
+  "actual_model": "openai/gpt-oss-120b",
+  "usage": {
+    "input_tokens": 1332,
+    "output_tokens": 1163,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-a59da086-d589-4718-aca5-ddb19f6be9a9",
+  "finish_reason": "stop",
+  "latency_ms": 2538
+}

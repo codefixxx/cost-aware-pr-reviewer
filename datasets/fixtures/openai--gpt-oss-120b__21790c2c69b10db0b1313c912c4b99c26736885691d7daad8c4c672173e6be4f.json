@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"Introduces a syntax error by adding an incomplete call to ToolLineHandles, breaking module import.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"lib/matplotlib/widgets.py\",\n      \"start_line\": 2159,\n      \"end_line\": 2159,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"CRITICAL\",\n      \"category\": \"RUNTIME\",\n      \"title\": \"Incomplete function call causing syntax error\",\n      \"description\": \"The added line `self._edge_handles = ToolLineHandles(self.ax, self.extents,` ends with a trailing comma and lacks the required closing parenthesis and arguments, resulting in a syntax error that prevents the module from loading.\",\n      \"suggested_fix\": \"Remove the stray line or complete the call with appropriate arguments, e.g., `self._edge_handles = ToolLineHandles(self.ax, self.extents, direction=self.direction, line_props=props, useblit=self.useblit)` and delete the duplicate call below.\",\n      \"confidence\": 1.0\n    }\n  ]\n}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-120b",
+  "actual_model": "openai/gpt-oss-120b",
+  "usage": {
+    "input_tokens": 1368,
+    "output_tokens": 967,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-33f2ad44-cc83-44a5-ae9e-b6c54fccdb39",
+  "finish_reason": "stop",
+  "latency_ms": 2085
+}

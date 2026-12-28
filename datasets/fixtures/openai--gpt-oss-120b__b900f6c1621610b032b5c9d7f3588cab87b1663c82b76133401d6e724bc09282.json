@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"Removal of the fallback that sets `options.maxBodyLength` to `Infinity` breaks unlimited body length handling.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"lib/adapters/http.js\",\n      \"start_line\": 281,\n      \"end_line\": 283,\n      \"line_side\": \"LEFT\",\n      \"severity\": \"HIGH\",\n      \"category\": \"LOGIC\",\n      \"title\": \"Missing fallback for unlimited `maxBodyLength`\",\n      \"description\": \"The else block that set `options.maxBodyLength = Infinity` when `config.maxBodyLength` is -1 (unlimited) was removed. This causes `options.maxBodyLength` to be undefined, leading to unexpected request failures for callers that rely on the unlimited setting.\",\n      \"suggested_fix\": \"Re‑add the else clause to assign `Infinity` when `config.maxBodyLength` is <= -1, e.g.,\\n```js\\nif (config.maxBodyLength > -1) {\\n  options.maxBodyLength = config.maxBodyLength;\\n} else {\\n  options.maxBodyLength = Infinity;\\n}\\n```\",\n      \"confidence\": 0.95\n    }\n  ]\n}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-120b",
+  "actual_model": "openai/gpt-oss-120b",
+  "usage": {
+    "input_tokens": 1128,
+    "output_tokens": 531,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-8a7b448d-ff8a-4ee9-bf29-bcefc8028716",
+  "finish_reason": "stop",
+  "latency_ms": 1609
+}

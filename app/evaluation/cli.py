@@ -60,6 +60,8 @@ def _cmd_run(
     fixtures_dir: Path,
     delay_seconds: float,
     max_new_calls: int | None,
+    use_context: bool = False,
+    enable_large_consensus: bool = False,
 ) -> int:
     settings = Settings(execution_mode=mode)
     models_cfg = load_models_config(settings.models_config_path)
@@ -82,6 +84,8 @@ def _cmd_run(
             delay_seconds=delay_seconds,
             max_new_calls=max_new_calls,
             fixtures_dir=fixtures_dir if mode == ExecutionMode.LIVE else None,
+            use_context=use_context,
+            enable_large_consensus=enable_large_consensus,
         )
     )
     metrics = compute_evaluation_metrics(run_result)
@@ -112,6 +116,8 @@ def main() -> int:
     p_run.add_argument("--fixtures-dir", type=Path, default=Path("datasets/fixtures"))
     p_run.add_argument("--delay-seconds", type=float, default=0.0)
     p_run.add_argument("--max-new-calls", type=int, default=None)
+    p_run.add_argument("--use-context", action="store_true")
+    p_run.add_argument("--consensus", action="store_true")
 
     args = parser.parse_args()
     if args.command == "validate":
@@ -128,6 +134,8 @@ def main() -> int:
         args.fixtures_dir,
         args.delay_seconds,
         args.max_new_calls,
+        args.use_context,
+        args.consensus,
     )
 
 

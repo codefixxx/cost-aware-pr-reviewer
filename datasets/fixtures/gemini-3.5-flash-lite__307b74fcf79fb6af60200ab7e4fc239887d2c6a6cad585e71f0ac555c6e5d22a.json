@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"The PR removes legacy session encoding methods and settings checks following the removal of Django 4.0 deprecations.\",\n  \"review_status\": \"NO_ISSUES\",\n  \"findings\": []\n}",
+  "provider": "gemini",
+  "requested_model": "gemini-3.5-flash-lite",
+  "actual_model": "gemini-3.5-flash-lite",
+  "usage": {
+    "input_tokens": 1730,
+    "output_tokens": 50,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "K_8xa_TbBfOz4t4PpMGM8Q8",
+  "finish_reason": "stop",
+  "latency_ms": 1946
+}

@@ -1,0 +1,16 @@
+{
+  "content": "```json\n{\n  \"summary\": \"The PR replaces an explicit check for pandas types with a generic `getattr(data, \\\"values\\\", data)` call, which may alter behavior for objects implementing a `.values` property differently than pandas structures.\",\n  \"review_status\": \"NO_ISSUES\",\n  \"findings\": []\n}\n```",
+  "provider": "gemini",
+  "requested_model": "gemini-3.5-flash-lite",
+  "actual_model": "gemini-3.5-flash-lite",
+  "usage": {
+    "input_tokens": 1962,
+    "output_tokens": 74,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "Af8xa4OoI8Glg8UP0ZWWgAM",
+  "finish_reason": "stop",
+  "latency_ms": 1587
+}

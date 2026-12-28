@@ -1,0 +1,16 @@
+{
+  "content": "```json\n{\n  \"summary\": \"The PR removes lowercase normalization on the 'content-encoding' header check, which will cause content decoding to fail for responses using uppercase encoding strings.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"lib/adapters/http.js\",\n      \"start_line\": 474,\n      \"end_line\": 474,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"MEDIUM\",\n      \"category\": \"LOGIC\",\n      \"title\": \"Missing lowercase normalization on content-encoding header\",\n      \"description\": \"Removing '.toLowerCase()' means HTTP responses with uppercase content-encoding headers (e.g., 'GZIP') will not match the switch cases, preventing proper decompression.\",\n      \"suggested_fix\": \"switch ((res.headers['content-encoding'] || '').toLowerCase()) {\",\n      \"confidence\": 0.95\n    }\n  ]\n}\n```",
+  "provider": "gemini",
+  "requested_model": "gemini-3.5-flash-lite",
+  "actual_model": "gemini-3.5-flash-lite",
+  "usage": {
+    "input_tokens": 1110,
+    "output_tokens": 225,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "rP4xa6vJHdHL4t4PhaSSuQE",
+  "finish_reason": "stop",
+  "latency_ms": 1917
+}

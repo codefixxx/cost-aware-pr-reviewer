@@ -1,0 +1,16 @@
+{
+  "content": "{\n  \"summary\": \"Added unconditional Content-Length header may violate HTTP semantics for GET/HEAD requests.\",\n  \"review_status\": \"COMPLETED\",\n  \"findings\": [\n    {\n      \"file_path\": \"requests/models.py\",\n      \"start_line\": 387,\n      \"end_line\": 387,\n      \"line_side\": \"RIGHT\",\n      \"severity\": \"MEDIUM\",\n      \"category\": \"LOGIC\",\n      \"title\": \"Unconditional Content-Length header for all methods\",\n      \"description\": \"The new line sets `self.headers['Content-Length'] = '0'` before any body checks, causing GET and HEAD requests without a body to include a `Content-Length: 0` header, which is not required and can lead to servers misinterpreting the request as having a body.\",\n      \"suggested_fix\": \"Remove the unconditional assignment and only set Content-Length when a body is present or when the method is not GET/HEAD, restoring the original conditional logic.\",\n      \"confidence\": 0.95\n    }\n  ]\n}",
+  "provider": "groq",
+  "requested_model": "openai/gpt-oss-120b",
+  "actual_model": "openai/gpt-oss-120b",
+  "usage": {
+    "input_tokens": 1472,
+    "output_tokens": 974,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null
+  },
+  "provider_cost_usd": null,
+  "request_id": "chatcmpl-942187f5-3362-4890-9543-67dd2563d979",
+  "finish_reason": "stop",
+  "latency_ms": 2329
+}
